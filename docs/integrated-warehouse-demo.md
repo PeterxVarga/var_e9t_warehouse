@@ -1,5 +1,11 @@
 # Integrated warehouse simulation demonstration
 
+For the **video-friendly operator workflow**, use
+[the guided recording steps](warehouse-demo-video-walkthrough.md). It pauses
+automatically at the first completed pickup, then requires manually entering
+the logical closure before mission resume. The manual service commands below
+remain available as a fallback.
+
 This scenario starts the existing Gazebo Fortress warehouse, ROS/Gazebo bridges,
 IMU/wheel heading odometry, mission controller and optionally RViz from one ROS
 launch. It **does not** add obstacle sensing, a physical blockage, hardware
