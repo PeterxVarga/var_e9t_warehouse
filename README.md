@@ -116,6 +116,9 @@ set and remained `PAUSED` with zero commands. These are three distinct
 sources of evidence, not one combined experiment. Raw evidence remains local
 and excluded from the submission.
 
+See the [reproducible 100-mission ordering benchmark](docs/ordering-comparison.md)
+for exact graph-distance references and offline planning-time measurements.
+
 ## AI use
 
 OpenAI Codex and ChatGPT were used to generate and edit parts of the

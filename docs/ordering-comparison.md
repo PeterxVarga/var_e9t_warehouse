@@ -66,3 +66,63 @@ enumerated 40,320 permutations and found a 20 m graph optimum. A logically
 disconnected graph rejected an unreachable request. No Gazebo motion run was
 performed for this planning-only change. Raw benchmark JSON and logs remain local in the
 temporary evidence directory; they are not presented as new motion evidence.
+
+## Reproducible 100-mission benchmark — 2026-11-22
+
+A fresh **offline, graph-only** benchmark used the unchanged
+`compare_ordering.compare` implementation. It validated the repository's
+`src/warehouse_planning/config/warehouse_graph.json` against the installed
+Gazebo warehouse SDF *before* generating requests. Graph SHA-256:
+`9c3795e81eb91ff9a9ab015ebae41ce886bb96dd1ab07cec295b15131bccf5f3`;
+world SDF SHA-256:
+`8e229a71420d35d8df083ed111720a8c84fa5b42b99842dd9bccc3331cd793a7`.
+
+**Generation:** one `random.Random(221126)`; sort the 19 non-depot node IDs
+lexicographically; for sizes **4, 5, 6, 7, 8**, in that order, draw **20**
+`rng.sample(nodes, size)` lists per size. Preserve each sample's **draw
+order**, which is the original FIFO order; every list has distinct nodes.
+All 100 lists are compared using the same full depot-return graph planner.
+Each strategy (FIFO, nearest neighbor, NN + 2-opt) has **one untimed warmup**
+followed by **five** `time.perf_counter_ns` measurements of complete plan
+construction. NN + 2-opt includes NN initialization. An independent exact
+reference enumerates every request-index permutation (up to `8! = 40320`).
+
+| Requests per mission | Trials | FIFO exact | NN exact | NN + 2-opt exact |
+|---|---:|---:|---:|---:|
+| 4 | 20 | 3 | 17 | 20 |
+| 5 | 20 | 0 | 16 | 20 |
+| 6 | 20 | 0 | 14 | 18 |
+| 7 | 20 | 0 | 12 | 18 |
+| 8 | 20 | 1 | 13 | 18 |
+| **Total** | **100** | **4** | **72** | **94** |
+
+Median of the **100 per-mission medians** of five full-build timings:
+**FIFO 136.7 μs**, **NN 462.8 μs**, **NN + 2-opt 2292.6 μs**.
+The largest NN + 2-opt distance gap was **8 m** (mission size 8,
+seventh draw): **44 m planned versus 36 m exact optimum**.
+Thus the previously reported **94/100** and **44 m vs 36 m** figures were
+independently reproduced rather than copied from an unavailable patch.
+The sample stream and every reported reference, gap and timing-median
+were independently checked from the new JSON.
+
+**Reproduce** in a sourced ROS 2 Humble container with the repository at
+`/workspace` (Linux x86_64, rootless Podman, Python 3.10.12 in the measured run):
+
+```bash
+cd /workspace
+source /opt/ros/humble/setup.bash
+colcon build --packages-up-to warehouse_planning
+source install/setup.bash
+mkdir -p log/ordering-benchmark
+python3 -B scripts/warehouse_ordering_benchmark.py > log/ordering-benchmark/results.json
+```
+
+The script emits the 100 ordered requests, exact references, route lengths,
+all five timing samples per strategy, case summaries, and environment/graph
+hashes. Raw JSON stays under Git-ignored `log/`; it is not committed.
+Graph loading, SDF validation and exhaustive enumeration are **outside**
+the planning-time samples. Times depend on machine load; the 100 synthetic
+missions are neither a statistical population of warehouse orders nor
+simulated robot motion. NN + 2-opt is a heuristic, not a global-optimum
+guarantee. Exact search is limited to eight requests; graph distance is
+neither actual robot travel distance nor simulated mission duration.
