@@ -77,7 +77,7 @@ No arbitrary uncertainty numbers are invented. Consumers must explicitly
 accept this limited pose-only estimation contract.
 
 For the complete build/start/remap commands see the README's
-[IMU heading odometry section](../README.md#imu-heading-odometry-simulation).
+[IMU heading odometry section](warehouse-technical-reference.md#imu-heading-odometry-simulation).
 The standalone mission example uses FIFO with requests explicitly in the
 chosen order; the default controller/feedback selection is unchanged.
 

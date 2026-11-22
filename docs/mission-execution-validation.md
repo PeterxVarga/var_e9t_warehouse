@@ -242,7 +242,7 @@ The candidate was checked separately against HEAD
 `feae5887b4b105d3eee5678f8924ae306261868c`. Its validation scripts still match
 the historical script hashes; the runtime implementation, tests and model
 have since changed. Historical measurement values and the 342-test count above
-remain unchanged. The [IMU strategy campaign](../README.md#controller-strategy-validation--2026-10-20)
+remain unchanged. The [IMU strategy campaign](warehouse-technical-reference.md#controller-strategy-validation--2026-10-20)
 is separate evidence with explicit estimated-heading feedback; none of the
 checks below uses that estimator or remapping.
 
