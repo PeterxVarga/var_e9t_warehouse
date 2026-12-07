@@ -1,32 +1,32 @@
-# Warehouse robot route optimization with ROS 2
+# Warehouse robot route planning
 
-This project plans and executes pickup routes for a differential-drive robot in a
-simulated warehouse. ROS 2 Humble controls the robot in Gazebo Fortress, using a
-validated aisle graph, wheel distance and simulated IMU heading feedback.
-Available pickup-order strategies are **FIFO**, **nearest neighbor (NN)** and
-**NN + 2-opt**. The robot services each request and returns to its depot.
-An operator can pause the mission, declare a *logical* aisle closure and
-resume on a validated detour.
+ROS 2 Python project by Varga Péter, Széchenyi István University (2026/27/1).
 
-**Scope:** simulation, not a physical warehouse deployment. Closures are entered
-by an operator; there is no automatic obstacle detection or physical barrier
-inserted into Gazebo. RViz displays planned routes, not measured trajectories.
-The simulated IMU heading is ideal; robot localization and collision safety
-are not proven for real hardware.
+[![ROS 2 Humble](https://img.shields.io/badge/ROS_2-Humble-34aec5)](https://docs.ros.org/en/humble/)
 
-## Run the integrated demo
+**ENG:** A differential-drive robot visits pickup points in a simulated warehouse and returns to its depot. The project compares FIFO, nearest neighbor and 2-opt ordering. The route can be replanned when an operator closes an aisle.
 
-The ROS 2 Humble / Gazebo Fortress container was exercised with rootless Podman
-on Linux (Fedora host). From the repository root, build the local image if it is
-not present:
+**HUN:** Autonóm raktárrobot szimulációja. A robot komissiózási pontokat keres fel, majd visszatér a depóba. A projekt három útvonaltervezési stratégiát hasonlít össze, és kezeli a folyosók kézi lezárását.
+
+![Warehouse simulation in Gazebo](docs/images/warehouse-demo-gazebo.png)
+
+## Packages
+
+| Package | Description |
+| --- | --- |
+| [warehouse_sim](src/warehouse_sim) | Gazebo world, robot model and ROS bridge |
+| [warehouse_planning](src/warehouse_planning) | Warehouse graph, Dijkstra search and pickup ordering |
+| [warehouse_control](src/warehouse_control) | Odometry, waypoint tracking, mission execution and RViz markers |
+| [warehouse_interfaces](src/warehouse_interfaces) | Custom messages and services |
+
+## Build and run
+
+The project uses ROS 2 Humble and Gazebo Fortress. The container setup was tested on Fedora with rootless Podman.
 
 ```bash
+git clone https://github.com/PeterxVarga/var_e9t_warehouse.git
+cd var_e9t_warehouse
 podman build -f Containerfile -t localhost/var-e9t-warehouse:humble .
-```
-
-**Terminal 1 — dedicated headless demo container:**
-
-```bash
 podman run --rm -it --name warehouse-demo-interactive \
   --network private --ipc private \
   -e ROS_DOMAIN_ID=171 -e ROS_LOCALHOST_ONLY=1 \
@@ -34,101 +34,119 @@ podman run --rm -it --name warehouse-demo-interactive \
   -v "$PWD:/workspace:Z" localhost/var-e9t-warehouse:humble bash
 ```
 
-Inside this container, prepare the installed ROS packages:
+Inside the container:
 
 ```bash
 cd /workspace
 source /opt/ros/humble/setup.bash
 colcon build --packages-up-to warehouse_control
 source install/setup.bash
-```
-
-**Terminal 2 — attach to the same container and start the operator helper
-*before* starting the mission:**
-
-```bash
-podman exec -it warehouse-demo-interactive bash
-source /opt/ros/humble/setup.bash
-source /workspace/install/setup.bash
-cd /workspace
-python3 scripts/warehouse_demo_assistant.py
-```
-
-Back in **terminal 1**, launch the mission:
-
-```bash
 ros2 launch warehouse_control warehouse_demo.launch.py \
-  headless:=true rviz:=false strategy:=fifo \
-  'pickup_nodes:=["r1c0","r1c0","r0c0"]'
+  headless:=true rviz:=false strategy:=nn-2opt \
+  'pickup_nodes:=["r1c2","r2c0","r2c4"]'
 ```
 
-The helper requests a pause after the first pickup completes. At its prompt,
-manually type **`r0c0 r1c0`** to request the closure; the controller checks
-stationary fresh odometry, the declared node and the replacement route before
-resuming. Do not start a second controller in the same ROS domain. Stop the
-launch with Ctrl+C and allow its child processes to exit.
+For the graphical version with Gazebo and RViz, see the [desktop demo instructions](docs/warehouse-demo-video-walkthrough.md). Stop the current launch before starting another mission.
 
-For the **graphical Gazebo + RViz launch**, terminal setup and exact recording
-sequence, follow the
-[operator demo walkthrough](docs/warehouse-demo-video-walkthrough.md).
-The [integrated launch reference](docs/integrated-warehouse-demo.md) also
-includes direct pause/resume service commands. **No recorded video is included.**
+## ROS 2 communication
 
-## Screenshots from a real GUI simulation
+The controller uses the IMU-assisted odometry topic in the integrated launch. The planner is a Python library called by the controller, not a separate ROS node.
 
-![Gazebo warehouse with the robot following the detour beside the shelf rows](docs/images/warehouse-demo-gazebo.png)
+```mermaid
+flowchart LR
+    G[Gazebo] --> B[ROS-Gazebo bridge]
+    B -->|/warehouse/odom| E[heading_odometry]
+    B -->|/warehouse/imu| E
+    E -->|/warehouse/imu_odom| C[mission_controller]
+    B -->|/clock| E
+    B -->|/clock| C
+    P[warehouse_planning library] --- C
+    O[Operator] -->|Pause / resume services| C
+    C -->|/warehouse/cmd_vel| B
+    B --> G
+    C -->|/warehouse/mission_plan_markers| R[RViz]
+```
 
-*Gazebo Fortress: robot moving through the simulated warehouse during the
-2026-11-22 GUI run.*
+| Topic | Message type |
+| --- | --- |
+| `/warehouse/odom` | `nav_msgs/msg/Odometry` |
+| `/warehouse/imu` | `sensor_msgs/msg/Imu` |
+| `/warehouse/imu_odom` | `nav_msgs/msg/Odometry` |
+| `/warehouse/cmd_vel` | `geometry_msgs/msg/Twist` |
+| `/warehouse/mission_plan_markers` | `visualization_msgs/msg/MarkerArray` |
+| `/clock` | `rosgraph_msgs/msg/Clock` |
 
-![RViz plan with the accepted green detour around the red manually closed aisle](docs/images/warehouse-demo-rviz-detour.png)
+| Service | Type |
+| --- | --- |
+| `/warehouse/pause_mission` | `std_srvs/srv/Trigger` |
+| `/warehouse/resume_mission` | `warehouse_interfaces/srv/ResumeMission` |
+| `/warehouse/resume_mission_with_closures` | `warehouse_interfaces/srv/ResumeMissionWithClosures` |
 
-*RViz: accepted green route and red manually closed logical edge. The
-visualization is a plan, not an observed physical track.*
+Launch arguments:
 
-## Measured results
+| Argument | Default | Description |
+| --- | --- | --- |
+| `strategy` | `fifo` | `fifo`, `nn` or `nn-2opt` |
+| `pickup_nodes` | `["r1c0","r1c0","r0c0"]` | List of pickup requests |
+| `headless` | `true` | Disable Gazebo GUI |
+| `rviz` | `false` | Open RViz |
+| `startup_timeout` | `30.0` | Odometry estimator startup timeout (wall seconds) |
 
-For the same pickup requests (`r1c2`, `r2c0`, `r2c4`), the **2026-10-20
-IMU-backed controller campaign** recorded three fresh headless runs per
-strategy. The first numeric column is **planned graph distance**, while the
-second is **measured mission duration in simulation seconds**; the figures are
-not interchangeable and are not wall-clock execution times.
+## Route planning
 
-| Strategy | Planned graph distance | Mission duration (sim s, 3 runs) |
-|---|---:|---:|
+The warehouse is represented by a graph with 20 nodes and 22 edges. Dijkstra finds the shortest path between two nodes on this graph.
+
+- FIFO visits requests in their original order.
+- Nearest neighbor selects the closest remaining request using graph distance.
+- NN + 2-opt improves the nearest-neighbor tour by reversing parts of its order when this reduces total distance.
+
+All three strategies include the return to the depot.
+
+## Replanning
+
+The robot can pause at a pickup point. The operator supplies a closed graph edge and the controller plans a new route for the remaining requests. If no valid route exists, the robot stays paused.
+
+![Accepted detour in RViz](docs/images/warehouse-demo-rviz-detour.png)
+
+Green: new planned route. Red: manually closed edge. Follow the [demo walkthrough](docs/warehouse-demo-video-walkthrough.md) to reproduce this example.
+
+## Results
+
+The same three pickup requests were tested with each strategy in three headless simulation runs on 2026-10-20.
+
+| Strategy | Planned distance | Mission duration (simulation s) |
+| --- | ---: | ---: |
 | FIFO | 32 m | 264.805–267.367 |
 | NN | 28 m | 234.541–237.472 |
 | NN + 2-opt | 24 m | 197.582–199.987 |
 
-That campaign passed 627 planning/control package tests and the stated
-simulation acceptance gates. Its limits and earlier raw-wheel NN failure
-are recorded below; these results apply to the tested IMU-remapped
-configuration only.
+The optimized route was 25% shorter than FIFO in this example. In a separate offline benchmark of 100 generated missions with 4–8 requests, NN + 2-opt reached the exact graph optimum in 94 cases. Its median planning time was 2.29 ms.
 
-On **2026-11-22**, a separate *fresh headless* integrated detour trial passed
-pause/rest, accepted closure, ten-node detour, all three original request IDs,
-depot return, sampled physical position and a 5.001 s final stop.
-The measured physical depot error was **0.0489 m**. A different
-*GUI Gazebo/RViz* run with the operator helper reached `REACHED` after
-all three requests; test input was supplied programmatically, rather than
-typed by a human. Another fresh headless case rejected an unreachable closure
-set and remained `PAUSED` with zero commands. These are three distinct
-sources of evidence, not one combined experiment. Raw evidence remains local
-and excluded from the submission.
+![Route length and exact-optimum comparison](docs/images/ordering-results.svg)
 
-See the [reproducible 100-mission ordering benchmark](docs/ordering-comparison.md)
-for exact graph-distance references and offline planning-time measurements.
+See the [benchmark method and results](docs/ordering-comparison.md). In a separate headless detour trial on 2026-11-22, all three requests were served and the measured depot position error was 0.0489 m.
 
-## AI use
+The project simulates pickup service and uses an ideal IMU. Closures are entered manually; automatic obstacle detection and real-hardware safety are outside the scope. RViz shows plans, not measured trajectories.
 
-OpenAI Codex and ChatGPT were used to generate and edit parts of the
-documentation and to assist with parts of the implementation and testing.
-All reported outcomes refer to stated checks; AI-generated text is not
-substituted for test evidence.
+## Tests and documentation
 
-## Technical reference
+```bash
+colcon test --packages-select warehouse_planning warehouse_control \
+  --return-code-on-test-failure
+colcon test-result --verbose
+```
 
-The [detailed technical notes](docs/warehouse-technical-reference.md) retain
-implementation steps, validation tables, historical (including failed)
-measurements, and cited ROS/Gazebo resources. The separately preserved local
-accuracy-diagnosis report and raw logs are not included in the submission.
+- [Project documentation and validation index](docs/README.md)
+- [Integrated demo and service examples](docs/integrated-warehouse-demo.md)
+- [Ordering benchmark](docs/ordering-comparison.md)
+
+## References
+
+- [ROS 2 Humble documentation](https://docs.ros.org/en/humble/)
+- [Gazebo Fortress: building a robot](https://gazebosim.org/docs/fortress/building_robot/)
+- [ROS and Gazebo integration](https://gazebosim.org/docs/fortress/ros2_integration/)
+- [Dijkstra (1959), A note on two problems in connexion with graphs](https://doi.org/10.1007/BF01386390)
+
+The graph planner and mission logic are implemented in this repository; ROS and Gazebo provide the middleware and simulation components. ChatGPT and Codex assisted with parts of the implementation, tests and documentation.
+
+License: [BSD-3-Clause](LICENSE).
