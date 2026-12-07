@@ -1,6 +1,7 @@
 # Warehouse robot route planning
 
 ROS 2 Python project by Varga Péter, Széchenyi István University (2026/27/1).
+Course: [Autonóm járművek és robotok programozása (GKNB_AUTM078)](https://sze-info.github.io/ajr/).
 
 [![ROS 2 Humble](https://img.shields.io/badge/ROS_2-Humble-34aec5)](https://docs.ros.org/en/humble/)
 
@@ -54,7 +55,7 @@ The controller uses the IMU-assisted odometry topic in the integrated launch. Th
 
 ```mermaid
 flowchart LR
-    G[Gazebo] --> B[ROS-Gazebo bridge]
+    G[Gazebo] --> B[warehouse_bridge]
     B -->|/warehouse/odom| E[heading_odometry]
     B -->|/warehouse/imu| E
     E -->|/warehouse/imu_odom| C[mission_controller]
@@ -102,6 +103,10 @@ The warehouse is represented by a graph with 20 nodes and 22 edges. Dijkstra fin
 
 All three strategies include the return to the depot.
 
+![Three planned routes on the warehouse graph](docs/images/warehouse-route-comparison.svg)
+
+[Planning and control details](docs/system.md) include source-file links and the individual leg lengths.
+
 ## Replanning
 
 The robot can pause at a pickup point. The operator supplies a closed graph edge and the controller plans a new route for the remaining requests. If no valid route exists, the robot stays paused.
@@ -146,6 +151,10 @@ colcon test-result --verbose
 - [Gazebo Fortress: building a robot](https://gazebosim.org/docs/fortress/building_robot/)
 - [ROS and Gazebo integration](https://gazebosim.org/docs/fortress/ros2_integration/)
 - [Dijkstra (1959), A note on two problems in connexion with graphs](https://doi.org/10.1007/BF01386390)
+- [Rosenkrantz et al. (1977), An analysis of several heuristics for the traveling salesman problem](https://doi.org/10.1137/0206041)
+- [Croes (1958), A method for solving traveling-salesman problems](https://doi.org/10.1287/opre.6.6.791)
+
+The algorithm papers are background references.
 
 The graph planner and mission logic are implemented in this repository; ROS and Gazebo provide the middleware and simulation components. ChatGPT and Codex assisted with parts of the implementation, tests and documentation.
 

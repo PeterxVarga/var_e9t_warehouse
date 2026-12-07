@@ -4,6 +4,8 @@ Start with the [main README](../README.md) for the package overview, build comma
 
 ## Using the project
 
+- [How the project works](system.md): algorithms, actual routes, source files, ROS communication and limits.
+
 - [Integrated warehouse demo](integrated-warehouse-demo.md): launch arguments, ROS service calls and validation.
 - [Graphical demo walkthrough](warehouse-demo-video-walkthrough.md): Gazebo, RViz and the interactive operator helper.
 - [Ordering comparison](ordering-comparison.md): fixed examples, 100 generated missions and benchmark reproduction.
