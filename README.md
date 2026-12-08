@@ -76,6 +76,8 @@ flowchart LR
 | `/warehouse/cmd_vel` | `geometry_msgs/msg/Twist` |
 | `/warehouse/mission_plan_markers` | `visualization_msgs/msg/MarkerArray` |
 | `/clock` | `rosgraph_msgs/msg/Clock` |
+| `/warehouse/scan` (LiDAR mode) | `sensor_msgs/msg/LaserScan` |
+| `/warehouse/autonomy_state` (LiDAR mode) | `std_msgs/msg/String` |
 
 | Service | Type |
 | --- | --- |
@@ -92,6 +94,8 @@ Launch arguments:
 | `headless` | `true` | Disable Gazebo GUI |
 | `rviz` | `false` | Open RViz |
 | `startup_timeout` | `30.0` | Odometry estimator startup timeout (wall seconds) |
+| `lidar` | `false` | Enable scan-based autonomous obstacle handling |
+| `obstacle_case` | `none` | Optional physical fixtures: `detour` or `unreachable` |
 
 ## Route planning
 
@@ -115,6 +119,18 @@ The robot can pause at a pickup point. The operator supplies a closed graph edge
 
 Green: new planned route. Red: manually closed edge. Follow the [demo walkthrough](docs/warehouse-demo-video-walkthrough.md) to reproduce this example.
 
+## Optional autonomous obstacle handling
+
+Enable the simulated 360-degree LiDAR, TF chain and obstacle supervisor:
+
+```bash
+ros2 launch warehouse_control warehouse_demo.launch.py \
+  headless:=false rviz:=true lidar:=true obstacle_case:=detour \
+  'pickup_nodes:=["r1c0"]'
+```
+
+The obstacle is a physical box in Gazebo, not a preconfigured closed edge. The controller checks the scan against its active aisle segment, pauses, and replans from the previous graph node. If it has entered the aisle, it can return along a scan-checked corridor before restarting. No viable route or missing scan data prevents further motion. The existing manual demo remains the default. See [autonomous obstacle mode](docs/autonomous-obstacles.md).
+
 ## Results
 
 The same three pickup requests were tested with each strategy in three headless simulation runs on 2026-10-20.
@@ -131,7 +147,7 @@ The optimized route was 25% shorter than FIFO in this example. In a separate off
 
 See the [benchmark method and results](docs/ordering-comparison.md). In a separate headless detour trial on 2026-11-22, all three requests were served and the measured depot position error was 0.0489 m.
 
-The project simulates pickup service and uses an ideal IMU. Closures are entered manually; automatic obstacle detection and real-hardware safety are outside the scope. RViz shows plans, not measured trajectories.
+The project simulates pickup service and uses an ideal IMU. Manual closures are the default; optional LiDAR mode is limited to the mapped warehouse and low-speed planar simulated obstacles. Real-hardware safety and general dynamic navigation are outside the scope. RViz shows plans, not measured trajectories.
 
 ## Tests and documentation
 

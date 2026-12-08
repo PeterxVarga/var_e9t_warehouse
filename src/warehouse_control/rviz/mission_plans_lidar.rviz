@@ -1,0 +1,60 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Grid (odom metres)
+      Enabled: true
+      Cell Size: 1
+      Plane Cell Count: 30
+      Color: 80; 80; 80
+    - Class: rviz_default_plugins/MarkerArray
+      Name: Mission plans (not travelled paths)
+      Enabled: true
+      Topic:
+        Value: /warehouse/mission_plan_markers
+        Reliability Policy: Reliable
+        Durability Policy: Transient Local
+        History Policy: Keep Last
+        Depth: 1
+    - Class: rviz_default_plugins/LaserScan
+      Name: LiDAR returns
+      Enabled: true
+      Topic:
+        Value: /warehouse/scan
+        Reliability Policy: Best Effort
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Depth: 5
+      Size (m): 0.035
+      Size (Pixels): 3
+      Style: Flat Squares
+      Color Transformer: FlatColor
+      Color: 70; 200; 255
+      Position Transformer: XYZ
+      Decay Time: 0
+    - Class: rviz_default_plugins/TF
+      Name: Robot TF tree
+      Enabled: false
+  Enabled: true
+  Global Options:
+    Background Color: 30; 30; 30
+    Fixed Frame: odom
+    Frame Rate: 30
+  Tools:
+    - Class: rviz_default_plugins/Interact
+    - Class: rviz_default_plugins/MoveCamera
+  Views:
+    Current:
+      Class: rviz_default_plugins/TopDownOrtho
+      Name: Current View
+      Angle: 0
+      Scale: 65
+      X: 4
+      Y: 1.5
+      Target Frame: odom
+Window Geometry:
+  Width: 1400
+  Height: 900

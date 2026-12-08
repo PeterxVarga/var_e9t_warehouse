@@ -1,6 +1,6 @@
 """Launch the existing warehouse simulation, IMU feedback, and mission in one session.
 
-This demo uses an ideal simulated IMU and manual logical aisle closures.
+Uses an ideal simulated IMU; LiDAR-driven closures are opt-in.
 """
 
 import json
@@ -41,9 +41,21 @@ def _mission_node(context):
             'use_sim_time': True,
             'pickup_nodes': pickups,
             'strategy': strategy,
+            'autonomous_obstacles': IfCondition(LaunchConfiguration('lidar')).evaluate(context),
         }],
         remappings=[('/warehouse/odom', '/warehouse/imu_odom')],
     )]
+
+
+def _rviz_node(context):
+    if not IfCondition(LaunchConfiguration('rviz')).evaluate(context):
+        return []
+    config = ('mission_plans_lidar.rviz'
+              if IfCondition(LaunchConfiguration('lidar')).evaluate(context)
+              else 'mission_plans.rviz')
+    return [Node(package='rviz2', executable='rviz2', output='screen',
+                 arguments=['-d', PathJoinSubstitution([
+                     FindPackageShare('warehouse_control'), 'rviz', config])])]
 
 
 def generate_launch_description():
@@ -59,18 +71,16 @@ def generate_launch_description():
         DeclareLaunchArgument('pickup_nodes',
                               default_value='["r1c0","r1c0","r0c0"]',
                               description='JSON string array of original pickup requests.'),
+        DeclareLaunchArgument('lidar', default_value='false'),
+        DeclareLaunchArgument('obstacle_case', default_value='none'),
         OpaqueFunction(function=_mission_node),
         _included_launch('warehouse_sim', 'simulation.launch.py', {
             'headless': LaunchConfiguration('headless'),
+            'lidar': LaunchConfiguration('lidar'),
+            'obstacle_case': LaunchConfiguration('obstacle_case'),
         }),
         _included_launch('warehouse_control', 'heading_odometry.launch.py', {
             'startup_timeout': LaunchConfiguration('startup_timeout'),
         }),
-        Node(
-            package='rviz2', executable='rviz2', output='screen',
-            arguments=['-d', PathJoinSubstitution([
-                FindPackageShare('warehouse_control'), 'rviz', 'mission_plans.rviz',
-            ])],
-            condition=IfCondition(LaunchConfiguration('rviz')),
-        ),
+        OpaqueFunction(function=_rviz_node),
     ])
