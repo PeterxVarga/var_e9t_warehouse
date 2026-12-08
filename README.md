@@ -9,7 +9,9 @@ Course: [Autonóm járművek és robotok programozása (GKNB_AUTM078)](https://s
 
 **HUN:** Autonóm raktárrobot szimulációja. A robot komissiózási pontokat keres fel, majd visszatér a depóba. A projekt három útvonaltervezési stratégiát hasonlít össze, és kezeli a folyosók kézi lezárását.
 
-![Warehouse simulation in Gazebo](docs/images/warehouse-demo-gazebo.png)
+![Recorded warehouse detour in Gazebo and RViz](docs/images/warehouse-demo.gif)
+
+[Watch the full demo video (MP4, 79 seconds)](docs/videos/warehouse-demo.mp4). Recorded on 2026-12-08 from an actual ROS 2 / Gazebo / RViz session. The video is accelerated and uses a scripted operator input for the logical edge closure.
 
 ## Packages
 
@@ -130,6 +132,8 @@ The optimized route was 25% shorter than FIFO in this example. In a separate off
 ![Route length and exact-optimum comparison](docs/images/ordering-results.svg)
 
 See the [benchmark method and results](docs/ordering-comparison.md). In a separate headless detour trial on 2026-11-22, all three requests were served and the measured depot position error was 0.0489 m.
+
+A fresh headless validation on 2026-12-08 built all four packages, passed 973 tests without skips or failures, and passed both the detour and unreachable-route scenarios. The detour returned to the depot with a measured position error of 0.0476 m. See [final validation and recording notes](docs/final-validation.md).
 
 The project simulates pickup service and uses an ideal IMU. Closures are entered manually; automatic obstacle detection and real-hardware safety are outside the scope. RViz shows plans, not measured trajectories.
 
