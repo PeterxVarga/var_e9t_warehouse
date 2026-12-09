@@ -48,4 +48,5 @@ class RouteController(GoalController):
 
 
 def main(args=None):
+    """Run the depot-start route controller with the shared ROS shutdown handling."""
     return run_controller(RouteController, args)

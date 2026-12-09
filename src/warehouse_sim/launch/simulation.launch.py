@@ -15,6 +15,10 @@ from launch_ros.actions import Node
 
 
 def launch_simulation(context):
+    """Prepare the installed world and directional bridges; add optional physical fixtures.
+
+    Use a temporary SDF for LiDAR mode without modifying the planner map.
+    """
     share = Path(get_package_share_directory("warehouse_sim"))
     model_path = str(share / "models")
     resource_path = os.pathsep.join(
@@ -90,6 +94,7 @@ def launch_simulation(context):
 
 
 def generate_launch_description():
+    """Declare simulation arguments and resolve the world and bridges at launch time."""
     return LaunchDescription([
         DeclareLaunchArgument(
             "headless", default_value="false",

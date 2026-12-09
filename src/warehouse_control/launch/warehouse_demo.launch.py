@@ -59,6 +59,7 @@ def _rviz_node(context):
 
 
 def generate_launch_description():
+    """Compose simulation, IMU feedback, mission control and optional RViz from launch arguments."""
     return LaunchDescription([
         DeclareLaunchArgument('headless', default_value='true',
                               description='Run Gazebo without its GUI.'),

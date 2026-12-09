@@ -13,6 +13,7 @@ from warehouse_planning.roadmap import load_graph, load_obstacles, validate_geom
 
 
 def main(args=None):
+    """Validate the graph and print a complete depot-return mission without robot commands."""
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument('--pickups', nargs='*', required=True, metavar='NODE',
                         help='Pickup requests in input order; no nodes means an empty mission')

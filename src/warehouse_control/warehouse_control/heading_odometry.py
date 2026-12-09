@@ -9,10 +9,12 @@ from math import atan2, cos, hypot, isfinite, sin
 
 
 def wrap(a):
+    """Wrap a radian angle to the principal interval around zero."""
     return atan2(sin(a), cos(a))
 
 
 def quaternion(q):
+    """Validate a finite xyzw quaternion within 0.001 of unit norm, then normalize."""
     if len(q) != 4 or not all(isfinite(v) for v in q):
         raise ValueError('non-finite quaternion')
     n = hypot(*q)
@@ -22,18 +24,21 @@ def quaternion(q):
 
 
 def multiply(a, b):
+    """Return the Hamilton product of two xyzw quaternions without normalization."""
     x,y,z,w=a; X,Y,Z,W=b
     return (w*X+x*W+y*Z-z*Y, w*Y-x*Z+y*W+z*X,
             w*Z+x*Y-y*X+z*W, w*W-x*X-y*Y-z*Z)
 
 
 def heading(q, mount, reference_yaw):
+    """Remove the sensor mount rotation and reference yaw; return odom heading in radians."""
     q = quaternion(q); m = quaternion(mount)
     x,y,z,w = multiply(q, (-m[0],-m[1],-m[2],m[3]))
     return wrap(atan2(2*(w*z+x*y), 1-2*(y*y+z*z)) - reference_yaw)
 
 
 def timestamp(t):
+    """Reject timestamps other than nonnegative integer nanoseconds."""
     if type(t) is not int or t < 0:
         raise ValueError('timestamp must be nonnegative integer nanoseconds')
 
@@ -48,6 +53,7 @@ class HeadingOdometry:
         self.max_wheel_gap = max_wheel_gap_ns
 
     def add_imu(self, t, yaw):
+        """Store an advancing timestamp and wrapped IMU heading in the bounded history."""
         timestamp(t)
         if not isfinite(yaw):
             raise ValueError('non-finite heading')
@@ -56,6 +62,7 @@ class HeadingOdometry:
         self.imu.append((t, wrap(yaw)))
 
     def at(self, t):
+        """Interpolate along the shortest angular arc; reject missing brackets or excessive gaps."""
         timestamp(t)
         rows=list(self.imu);i=bisect_left([r[0] for r in rows], t)
         if i < len(rows) and rows[i][0] == t:
@@ -68,6 +75,11 @@ class HeadingOdometry:
         return wrap(a[1]+(t-a[0])/(b[0]-a[0])*wrap(b[1]-a[1]))
 
     def update(self, t, x, y, yaw):
+        """Integrate signed wheel displacement along the midpoint IMU heading.
+
+        Return (stamp_ns, x_m, y_m, yaw_rad) after validating the source interval.
+        The first wheel pose must be near the fresh odometry origin.
+        """
         timestamp(t)
         if not all(isfinite(v) for v in (x,y,yaw)):
             raise ValueError('non-finite wheel pose')

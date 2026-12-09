@@ -11,6 +11,7 @@ from warehouse_planning.roadmap import load_graph, load_obstacles, shortest_path
 
 
 def main(args=None):
+    """Print a checked graph route; return 2 for unreachable routes and 1 for invalid input."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--start', default='r0c0')
     parser.add_argument('--goal', default='r3c2')

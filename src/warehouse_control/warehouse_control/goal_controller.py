@@ -182,4 +182,5 @@ def run_controller(node_factory, args=None):
 
 
 def main(args=None):
+    """Run the single-goal controller with the shared ROS shutdown handling."""
     return run_controller(GoalController, args)

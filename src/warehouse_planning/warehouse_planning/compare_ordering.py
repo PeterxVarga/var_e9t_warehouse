@@ -139,6 +139,7 @@ def _checked_graph(path):
 
 
 def main(args=None):
+    """Compare pickup-ordering strategies and optionally enumerate an exact reference."""
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--pickups", nargs="*", metavar="NODE")

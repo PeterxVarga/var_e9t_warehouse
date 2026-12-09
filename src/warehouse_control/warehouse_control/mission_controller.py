@@ -22,6 +22,7 @@ from warehouse_control.obstacle_supervisor import ObstacleSupervisor
 
 
 class MissionController(GoalController):
+    """Expose mission execution, plan markers and pause/resume services through one ROS node."""
     def __init__(self):
         super().__init__('mission_controller')
         # The default mutually exclusive callback group serializes this service
@@ -45,6 +46,7 @@ class MissionController(GoalController):
         self.publish_plan_markers()
 
     def publish_plan_markers(self):
+        """Publish the accepted plan, closures and remaining requests as RViz markers."""
         remaining = self.mission._active_order[self.mission.leg_index:]
         self.marker_publisher.publish(mission_markers(
             self.mission.validated_graph, self.transform, self.mission.plan,
@@ -52,6 +54,7 @@ class MissionController(GoalController):
             self.mission.original_requests, remaining, self.get_clock().now().to_msg()))
 
     def on_pause(self, _request, response):
+        """Request a stop and checkpoint the mission; reject terminal or unstarted missions."""
         if self.state in ('FAULT', 'REACHED'):
             response.success = False
             response.message = f'Pause unavailable: mission is {self.state}.'
@@ -103,9 +106,11 @@ class MissionController(GoalController):
 
     def on_resume(self, request, response):
         # Compatibility service deliberately retains the last accepted closures.
+        """Resume from a validated graph node while retaining accepted closures."""
         return self._manual_resume(request.start_node, self.accepted_closures, response)
 
     def on_resume_with_closures(self, request, response):
+        """Request a replacement plan with explicit undirected aisle closures."""
         edges = tuple((edge.node_a, edge.node_b) for edge in request.closed_edges)
         return self._manual_resume(request.start_node, edges, response)
 
@@ -314,4 +319,5 @@ class MissionController(GoalController):
 
 
 def main(args=None):
+    """Run the mission controller with the shared ROS shutdown handling."""
     return run_controller(MissionController, args)

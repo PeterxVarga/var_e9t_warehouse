@@ -41,12 +41,17 @@ def scan_points(ranges, angle_min, angle_max, increment, range_min, range_max):
 
 
 def project(points, pose):
+    """Transform planar scan points (m) into odom using the aligned pose (m, m, rad).
+
+    The simulated LiDAR has no horizontal offset or yaw relative to the base.
+    """
     x, y, yaw = pose
     c, s = cos(yaw), sin(yaw)
     return tuple((x+c*a-s*b, y+s*a+c*b) for a,b in points)
 
 
 def segment_distance(p, a, b):
+    """Return Euclidean point-to-segment distance in metres, including a zero-length segment."""
     dx, dy = b[0]-a[0], b[1]-a[1]
     length_sq = dx*dx + dy*dy
     t = (max(0., min(1., ((p[0]-a[0])*dx+(p[1]-a[1])*dy)/length_sq))

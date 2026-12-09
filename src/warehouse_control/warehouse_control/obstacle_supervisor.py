@@ -25,6 +25,11 @@ BASE_FRAME = 'warehouse_robot/base_link'
 
 
 class ObstacleSupervisor:
+    """Guard the mission controller with fresh scans and persistent detected closures.
+
+    Use the controller callback group and its sole velocity publisher. Recovery
+    returns to a known graph node before atomic replanning.
+    """
     def __init__(self, node):
         self.node = node
         self.history = deque(maxlen=200)
@@ -53,6 +58,7 @@ class ObstacleSupervisor:
         self.report('WAIT_SCAN')
 
     def transform(self, parent, child, x, y, z, yaw, stamp=None):
+        """Build a planar-yaw TF message with translation in metres and the supplied stamp."""
         msg = TransformStamped()
         msg.header.frame_id, msg.child_frame_id = parent, child
         msg.header.stamp = stamp if stamp is not None else self.node.get_clock().now().to_msg()
@@ -62,6 +68,7 @@ class ObstacleSupervisor:
         return msg
 
     def observe_odom(self, msg):
+        """Buffer accepted source-stamped odometry and publish the odom-to-base transform."""
         n = self.node
         self.history.append((n.stamp, n.pose))
         x, y, yaw = n.pose
@@ -69,6 +76,7 @@ class ObstacleSupervisor:
                                              msg.header.stamp))
 
     def report(self, state, detail=''):
+        """Publish and log autonomy state changes without repeating unchanged status."""
         value = state + (': ' + detail if detail else '')
         if value != self.status:
             self.status = value
@@ -76,6 +84,7 @@ class ObstacleSupervisor:
             self.node.get_logger().info('AUTONOMY ' + value)
 
     def on_scan(self, msg):
+        """Accept advancing full-circle scans; stop on invalid input and fault once started."""
         if self.node.state in ('REACHED', 'FAULT'):
             return
         try:
@@ -101,6 +110,10 @@ class ObstacleSupervisor:
                 self.node.transition('FAULT', self.scan_error)
 
     def points(self):
+        """Return fresh scan points projected into odom, or None if no aligned scan is usable.
+
+        Check ROS acquisition age, wall receipt age and nearest odometry timestamp.
+        """
         if self.scan_error:
             self.last_alignment_failure = self.scan_error
             return None
@@ -133,18 +146,26 @@ class ObstacleSupervisor:
 
     def cancel(self):
         # An explicit manual pause always wins, including during recovery.
+        """Cancel automatic recovery for a manual pause without forgetting detected closures."""
         self.pending = None
         self.moving = False
         self.held = False
         self.report('MANUAL_PAUSE')
 
     def manual_resume_allowed(self):
+        """Check only the pending-recovery and scan gates; other resume checks remain in the controller."""
         return self.pending is None and self.points() is not None
 
     def merged_closures(self, edges):
+        """Return sorted, undirected closures including all previously detected edges."""
         return tuple(sorted(set(tuple(sorted(e)) for e in edges) | self.detected))
 
     def before_command(self, pose):
+        """Return a velocity override or None to permit normal mission processing.
+
+        Stop on invalid coverage or ambiguous hits; classify blocked graph edges
+        only when the nominal corridor has at least two returns.
+        """
         n = self.node
         points = self.points()
         if points is None:
@@ -207,6 +228,11 @@ class ObstacleSupervisor:
         return None
 
     def recover_or_replan(self, points, pose):
+        """Guard a return along the prior edge, then replan from its source node.
+
+        Require sampled rest and clear corridors; limit forward speed to 0.10 m/s.
+        Hold on invalid geometry or a rejected plan rather than guessing a route.
+        """
         n = self.node
         if self.held:
             return ZERO

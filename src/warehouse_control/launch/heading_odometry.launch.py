@@ -7,6 +7,7 @@ from launch_ros.parameter_descriptions import ParameterValue
 
 
 def generate_launch_description():
+    """Declare the startup deadline and launch IMU-assisted odometry on simulation time."""
     return LaunchDescription([
         DeclareLaunchArgument(
             'startup_timeout', default_value='10.0',
