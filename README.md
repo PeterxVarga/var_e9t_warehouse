@@ -4,6 +4,7 @@ ROS 2 Python project by Varga Péter, Széchenyi István University (2026/27/1).
 Course: [Autonóm járművek és robotok programozása (GKNB_AUTM078)](https://sze-info.github.io/ajr/).
 
 [![ROS 2 Humble](https://img.shields.io/badge/ROS_2-Humble-34aec5)](https://docs.ros.org/en/humble/)
+[![ROS 2 validation](https://github.com/PeterxVarga/var_e9t_warehouse/actions/workflows/ros2-validation.yml/badge.svg?branch=main)](https://github.com/PeterxVarga/var_e9t_warehouse/actions/workflows/ros2-validation.yml)
 
 **ENG:** A differential-drive robot visits pickup points in a simulated warehouse and returns to its depot. The project compares FIFO, nearest neighbor and 2-opt ordering. The robot can detect physical obstacles with a simulated LiDAR, stop, recover to a graph node and autonomously replan. Manual closure services remain available.
 
@@ -186,6 +187,9 @@ The final static-detour and graphical runs used source commit `0da5e09`. Prior p
 The project simulates pickup service and uses an ideal IMU. Manual closures are the default; optional LiDAR mode is limited to the mapped warehouse and low-speed planar simulated obstacles. Real-hardware safety and general dynamic navigation are outside the scope. RViz shows planned routes, not measured trajectories, together with live LiDAR returns. Sampled collision checks are not a real-hardware safety certification.
 
 ## Tests and documentation
+
+[GitHub Actions](https://github.com/PeterxVarga/var_e9t_warehouse/actions/workflows/ros2-validation.yml) builds the same container and ROS workspace, runs the regression suite and checks two physical LiDAR fail-closed scenarios (unreachable route and scan loss) on pushes to main and pull requests. A manually dispatched workflow can run all five autonomous scenarios. Downloadable run artifacts contain the source commit, image ID, test XML and simulator evidence. CI results are separate from the recorded graphical demonstration.
+
 
 ```bash
 colcon test --packages-select warehouse_planning warehouse_control \
