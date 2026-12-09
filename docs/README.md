@@ -4,6 +4,8 @@ Start with the [main README](../README.md) for the package overview, build comma
 
 ## Using the project
 
+- [One-command autonomous validation](autonomous-obstacles.md#one-command-validation): reproduce the physical obstacle experiment without a desktop session.
+
 - [How the project works](system.md): algorithms, actual routes, source files, ROS communication and limits.
 - [Autonomous obstacle mode](autonomous-obstacles.md): LiDAR, TF, recovery, replanning, reproduction and safety limits.
 - [Final autonomous results](autonomy-final-results.json): isolated detour and recorded graphical recovery.
@@ -16,7 +18,7 @@ Start with the [main README](../README.md) for the package overview, build comma
 
 ## Historical experiments and reproducibility
 
-The following notes preserve the original development experiments, including earlier configurations and failed trials. For current usage, follow the README and integrated demo above and autonomous obstacle mode above rather than historical commands.
+The following notes preserve the original development experiments, including earlier configurations and failed trials. For current usage, follow the README and integrated demo and autonomous obstacle mode above rather than historical commands.
 
 - [Earlier detailed technical reference](warehouse-technical-reference.md) (pre-LiDAR development reference)
 - [Odometry diagnostics](odometry-diagnostics.md)

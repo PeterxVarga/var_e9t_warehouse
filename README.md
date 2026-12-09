@@ -22,6 +22,20 @@ Course: [Autonóm járművek és robotok programozása (GKNB_AUTM078)](https://s
 | [warehouse_control](src/warehouse_control) | Odometry, waypoint tracking, mission execution and RViz markers |
 | [warehouse_interfaces](src/warehouse_interfaces) | Custom messages and services |
 
+## Quick start: reproduce autonomous obstacle handling
+
+On Linux with Podman and Git, clone this repository and run:
+
+```bash
+git clone https://github.com/PeterxVarga/var_e9t_warehouse.git
+cd var_e9t_warehouse
+bash scripts/run_autonomous_demo.sh
+```
+
+This builds the container and ROS workspace, starts an isolated Gazebo server with a virtual display for GPU LiDAR, and runs the same physical mid-edge obstacle scenario as in the video. No desktop session or manual robot control is needed. The script prints the evidence directory; a successful run ends with `PASS` and the path to `result.json`. The output contains simulation logs, sampled physical poses and commands, the source fingerprints and container image ID.
+
+The default runner passed a fresh isolated build and full mission on 2026-12-09 ([recorded result](docs/one-command-validation-20261209.json)). For other scenarios and environment requirements, see [autonomous obstacle validation](docs/autonomous-obstacles.md#one-command-validation).
+
 ## Build and run
 
 The project uses ROS 2 Humble and Gazebo Fortress. The container setup was tested on Fedora with rootless Podman.

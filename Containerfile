@@ -8,6 +8,7 @@ RUN apt-get update \
         python3-colcon-common-extensions \
         python3-rosdep \
         ros-humble-ros-gz \
+        xvfb xauth x11-utils libgl1-mesa-dri \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /workspace
