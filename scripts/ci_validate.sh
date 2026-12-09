@@ -37,13 +37,13 @@ colcon test --packages-select warehouse_planning warehouse_control \
 result_status=0
 colcon test-result --verbose 2>&1 | tee /evidence/test-result.log || result_status=$?
 if (( test_status || result_status )); then exit 1; fi
-# A blocked route and a lost sensor are quick physical, fail-closed checks.
+# Fail-closed checks include sensor loss both in travel and during recovery.
 # The complete moving-obstacle mission is opt-in because it is longer.
-cases=(unreachable scan_loss)
-if [[ ${1:-smoke} == full ]]; then cases=(normal detour unreachable mid_edge scan_loss); fi
+cases=(unreachable scan_loss recovery_scan_loss)
+if [[ ${1:-smoke} == full ]]; then cases=(normal detour unreachable mid_edge scan_loss recovery_scan_loss); fi
 for scenario in "${cases[@]}"; do
     echo "Validating $scenario"
-    xvfb-run -a -s '-screen 0 640x480x24 -nolisten tcp' \
+    timeout --kill-after=20s 900s xvfb-run -a -s '-screen 0 640x480x24 -nolisten tcp' \
         python3 -u scripts/validate_autonomous_obstacles.py \
         --case "$scenario" --output "/evidence/$scenario" 2>&1 |
         tee "/evidence/$scenario.log"

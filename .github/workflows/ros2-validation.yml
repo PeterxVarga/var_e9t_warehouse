@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       full_simulation:
-        description: Run all five physical LiDAR scenarios
+        description: Run all six physical LiDAR scenarios
         type: boolean
         default: false
 

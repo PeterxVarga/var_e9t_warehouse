@@ -36,11 +36,15 @@ The static detour and recorded graphical run used commit `0da5e09`. Earlier para
 
 ## Hosted continuous integration
 
-The workflow runs automatically on pushes to main and pull requests. The default smoke suite builds the project, executes the regression tests and validates two physical fail-closed scenarios. Select full_simulation when manually dispatching the workflow to run all five autonomous scenarios. See the [workflow definition](../.github/workflows/ros2-validation.yml).
+The workflow runs automatically on pushes to main and pull requests. The default smoke suite builds the project, executes the regression tests and validates three physical fail-closed scenarios (unreachable route, scan loss during travel, scan loss during active recovery). Select full_simulation when manually dispatching the workflow to run all six autonomous scenarios. See the [workflow definition](../.github/workflows/ros2-validation.yml).
 
 The [December 9 GitHub Actions run](https://github.com/PeterxVarga/var_e9t_warehouse/actions/runs/48288953524) completed all four package builds and 987 regression tests (458 planning, 529 control, zero failures, errors or skips). Both physical smoke cases passed: unreachable-route hold and scan-loss hold. The downloaded XML and JSON reports were independently checked; [the retained result](ci-validation-20261209.json) records the source tree, image ID, report checksums and physical outcomes. Downloadable raw workflow artifacts are retained for 30 days.
 
 [Current CI runs](https://github.com/PeterxVarga/var_e9t_warehouse/actions/workflows/ros2-validation.yml) · [Run instructions](usage.md#run-the-regression-suite).
+
+## Recovery-fault correction (December 9)
+
+A targeted ROS callback test and physical simulation reproduced unintended recovery motion after LiDAR loss. The corrected shared control tick preserves terminal states. On the fixed candidate, the full 988-test regression suite and all three physical fail-closed checks passed in an isolated VPS container. The recovery-loss experiment observed zero nonzero commands after fault and scan restoration, versus 126 in the original full command log (same 0.1 simulation-second offset). See [before/after measurements](recovery-fault-validation-20261209.json). The earlier successful completion scenarios and graphical recording remain evidence of their respective source revisions, not a new complete six-case run.
 
 ## Limits
 

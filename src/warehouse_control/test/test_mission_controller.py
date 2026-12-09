@@ -247,3 +247,45 @@ def test_installed_invalid_strategy_entrypoint(tmp_path, value):
         cwd=tmp_path, text=True, capture_output=True, timeout=15)
     assert result.returncode == 1 and 'strategy' in result.stderr
     assert 'WAITING_FOR_ODOM' not in result.stdout + result.stderr
+
+
+def test_scan_loss_during_recovery_latches_fault(configured, harness):
+    """Restored scans must not restart an interrupted autonomous recovery."""
+    from warehouse_control.obstacle_supervisor import ObstacleSupervisor
+
+    node = configured(('r1c0',))
+    supervisor = node.autonomy = ObstacleSupervisor(node)
+    points = [()]
+    supervisor.points = lambda: points[0]
+
+    def step(y):
+        harness.clock.ros += 50_000_000
+        harness.clock.wall += 0.05
+        node.on_odom(odom(harness.clock.ros, y=y))
+        node.tick()
+
+    node.on_odom(odom())
+    node.tick()
+    assert node.mission.started
+    # The robot is on the first aisle. The obstruction is ahead, not
+    # in the corridor back to the previous node.
+    points[0] = ((0., 1.3), (.03, 1.3))
+    step(.3)
+    assert node.state == 'PAUSED' and supervisor.pending is not None
+    for _ in range(20):
+        step(.3)
+        if node.state == 'RECOVERING':
+            break
+    assert node.state == 'RECOVERING' and supervisor.moving
+    assert harness.commands[-1] != (0, 0)
+    # Model the real freshness gate returning no aligned scan.
+    points[0] = None
+    step(.3)
+    state_after_loss = node.state
+    assert node.mission.state == 'FAULT'
+    assert harness.commands[-1] == (0, 0)
+    # A fresh observation must not resurrect the recovery command.
+    points[0] = ()
+    step(.3)
+    assert (state_after_loss, node.state, harness.commands[-1]) == (
+        'FAULT', 'FAULT', (0, 0))

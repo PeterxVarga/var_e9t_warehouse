@@ -3,14 +3,14 @@
 set -euo pipefail
 
 usage() {
-    echo 'Usage: bash scripts/run_autonomous_demo.sh [mid_edge|detour|normal|unreachable|scan_loss]'
+    echo 'Usage: bash scripts/run_autonomous_demo.sh [mid_edge|detour|normal|unreachable|scan_loss|recovery_scan_loss]'
     echo 'Requires Linux, Podman, Git, and enough memory/disk for ROS 2 / Gazebo.'
 }
 if [[ ${1:-} == --help ]]; then usage; exit 0; fi
 if (( $# > 1 )); then usage >&2; exit 2; fi
 scenario=${1:-mid_edge}
 case "$scenario" in
-    mid_edge|detour|normal|unreachable|scan_loss) ;;
+    mid_edge|detour|normal|unreachable|scan_loss|recovery_scan_loss) ;;
     *) usage >&2; exit 2 ;;
 esac
 for cmd in podman git; do
@@ -57,7 +57,7 @@ printf '%s\n' "$image_id" > "$output/image-id.txt"
         source /opt/ros/humble/setup.bash
         colcon build --packages-up-to warehouse_control
         source install/setup.bash
-        xvfb-run -a -s "-screen 0 640x480x24 -nolisten tcp" \
+        timeout --kill-after=20s 900s xvfb-run -a -s "-screen 0 640x480x24 -nolisten tcp" \
             python3 -u scripts/validate_autonomous_obstacles.py \
             --case "$1" --output "/evidence/$1"
     ' bash "$scenario" 2>&1 | tee "$output/validation.log"
