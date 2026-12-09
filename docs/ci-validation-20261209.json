@@ -1,0 +1,174 @@
+{
+  "date": "2026-12-09",
+  "environment": "GitHub-hosted Ubuntu 24.04 runner; Docker; ROS 2 Humble and Gazebo Fortress",
+  "run_id": 48288953524,
+  "run_url": "https://github.com/PeterxVarga/var_e9t_warehouse/actions/runs/48288953524",
+  "pr_head": "c94a971928a5b2e677fa97f98fea65bc332a68cc",
+  "tested_merge_commit": "30f6f67bacab1733d920a31ba0e5ace65345718b",
+  "tested_tree": "c4fb5b5659388433906ba3d6b887835705d75d8e",
+  "image_id": "sha256:bf773551d03268ae503d1a10bb14afcd410e354dd0ae8aac1ab00f1e05673744",
+  "validation_exit": 0,
+  "build_packages": 4,
+  "reports": {
+    "warehouse_planning": {
+      "tests": 458,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "report_sha256": "3050ac5c76d993d25a0fdb348fc2942a65d02e908ffefae3479fbbd433da8577"
+    },
+    "warehouse_control": {
+      "tests": 529,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "report_sha256": "905acd52c2a11cc1d93c5e53231d266e654acfd67d15843954806121d66c6826"
+    }
+  },
+  "physical_cases": {
+    "unreachable": {
+      "case": "unreachable",
+      "stop": {
+        "physical_samples": 440,
+        "max_physical_gap_seconds": 0.018000000000000682,
+        "sampled_collision_count": 0,
+        "rest_seconds": 5.013,
+        "rest_displacement_m": 0.0,
+        "rest_speed_m_s": 0.0,
+        "rest_yaw_rad": 0.0,
+        "stopped": true,
+        "final_physical_pose": [
+          -4,
+          -3,
+          5.363909780873433e-22
+        ],
+        "final_odom_pose": [
+          -4.709837115421743e-19,
+          4.93412529475031e-37,
+          -1.1210963823485817e-18
+        ],
+        "final_command": [
+          7.452,
+          10.23825915499998,
+          0.0,
+          0.0
+        ]
+      },
+      "min_box_center_distance_m": 1.0,
+      "unexpected_fixture_collision_count": 0,
+      "passed": true,
+      "states": [
+        [
+          0.0,
+          "WAIT_SCAN"
+        ],
+        [
+          0.152,
+          "TRACKING"
+        ],
+        [
+          0.20500000000000002,
+          "BLOCKED: r0c0 r1c0"
+        ],
+        [
+          0.804,
+          "REPLANNED: r0c0; closures=(('r0c0', 'r1c0'),)"
+        ],
+        [
+          0.8510000000000001,
+          "TRACKING"
+        ],
+        [
+          0.903,
+          "BLOCKED: r0c0 r0c1"
+        ],
+        [
+          1.452,
+          "HOLD: Resume unavailable: mission leg 1 (r0c0 -> r1c0) is unreachable"
+        ]
+      ],
+      "scan_samples": 75,
+      "tf_frames": [
+        [
+          "odom",
+          "warehouse_robot/base_link"
+        ],
+        [
+          "warehouse_robot/base_link",
+          "warehouse_robot/base_link/lidar"
+        ],
+        [
+          "world",
+          "odom"
+        ]
+      ],
+      "single_velocity_publisher": true,
+      "launch_exit": 0
+    },
+    "scan_loss": {
+      "case": "scan_loss",
+      "scan_loss_sim": 1.168,
+      "scan_restored_after_fault": true,
+      "stop": {
+        "physical_samples": 443,
+        "max_physical_gap_seconds": 0.018000000000000682,
+        "sampled_collision_count": 0,
+        "rest_seconds": 5.014,
+        "rest_displacement_m": 0.0,
+        "rest_speed_m_s": 0.0,
+        "rest_yaw_rad": 0.0,
+        "stopped": true,
+        "final_physical_pose": [
+          -3.7973500001778717,
+          -2.999999999999905,
+          -1.3710972366429402e-12
+        ],
+        "final_odom_pose": [
+          0.20265000000002054,
+          1.1785997754307875e-14,
+          -1.76764021232797e-12
+        ],
+        "final_command": [
+          7.523,
+          10.198079337000024,
+          0.0,
+          0.0
+        ]
+      },
+      "unexpected_fixture_collision_count": 0,
+      "passed": true,
+      "states": [
+        [
+          0.0,
+          "WAIT_SCAN"
+        ],
+        [
+          0.12400000000000001,
+          "TRACKING"
+        ],
+        [
+          1.524,
+          "FAULT: LiDAR or scan-aligned odometry stale/unavailable"
+        ]
+      ],
+      "scan_samples": 76,
+      "tf_frames": [
+        [
+          "odom",
+          "warehouse_robot/base_link"
+        ],
+        [
+          "warehouse_robot/base_link",
+          "warehouse_robot/base_link/lidar"
+        ],
+        [
+          "world",
+          "odom"
+        ]
+      ],
+      "single_velocity_publisher": true,
+      "launch_exit": 0
+    }
+  },
+  "note": "Downloaded artifacts independently checked; source tree matches merged PR #6. This is a two-scenario CI smoke run, not the full five-scenario workflow. Original artifacts have 30-day retention."
+}
