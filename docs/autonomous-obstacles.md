@@ -92,3 +92,7 @@ A clean container build and the default mid-edge scenario passed using the new r
 A scan interruption during active recovery exposed a terminal-state overwrite in the shared control tick: a safety callback set FAULT, but the normal tick tail restored RECOVERING while the recovery flag was still set. The fix returns immediately with zero velocity whenever the command calculation latches a terminal state. No sensing or motion thresholds changed.
 
 The original controller emitted 126 nonzero commands more than 0.1 simulation seconds after the observed fault in the physical trial. The fixed controller emitted zero by the same measurement, including after scan restoration, and remained stationary for 5.012 simulation seconds (2,101 physical pose samples; no sampled collisions). The complete regression suite passed 988 tests; all three physical fail-closed checks passed. The added recovery_scan_loss case runs in the default CI smoke suite. [Before/after evidence and source fingerprints](recovery-fault-validation-20261209.json).
+
+## Full hosted qualification (2026-12-09)
+
+All six scenarios subsequently passed on main commit ad1a3d3 in a single hosted workflow, with 988 successful regression tests. See [the full qualification and measurement table](validation.md#full-six-scenario-hosted-qualification-december-9) and [the retained JSON record](full-ci-validation-20261209.json). Earlier experiments above retain their original revision scope.

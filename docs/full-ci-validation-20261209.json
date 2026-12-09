@@ -1,0 +1,497 @@
+{
+  "date": "2026-12-09",
+  "environment": "GitHub-hosted Ubuntu 24.04, Docker, ROS 2 Humble, Gazebo Fortress, Xvfb",
+  "run_id": 48295426348,
+  "run_url": "https://github.com/PeterxVarga/var_e9t_warehouse/actions/runs/48295426348",
+  "event": "workflow_dispatch",
+  "full_simulation": true,
+  "source_commit": "ad1a3d352fc6557e5875b9fe3b2ad2fb0ddc2031",
+  "source_tree": "bcb732e50451f9796a78a86fb3bdec092b612d7c",
+  "image_id": "sha256:9d118cb006b59a8d2253756fb20690602b619cbaf885ff3e220c09b96fd91663",
+  "build_packages": 4,
+  "runner_exit": 0,
+  "reports": {
+    "warehouse_planning": {
+      "tests": 458,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "sha256": "4698dcfd0a399c4d2c4ba5b2fd2221894d771d3ced7cc5bd6d737a637823a845"
+    },
+    "warehouse_control": {
+      "tests": 530,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "sha256": "43e42b07c8b7309dc25fe8322306a3cb7a824cecb6bd531517c657d4431a9765"
+    }
+  },
+  "physical_cases": {
+    "normal": {
+      "result": {
+        "case": "normal",
+        "stop": {
+          "physical_samples": 2451,
+          "max_physical_gap_seconds": 0.018000000000000682,
+          "sampled_collision_count": 0,
+          "rest_seconds": 5.0120000000000005,
+          "rest_displacement_m": 0.0,
+          "rest_speed_m_s": 0.0,
+          "rest_yaw_rad": 0.0,
+          "stopped": true,
+          "final_physical_pose": [
+            -3.951315755515005,
+            -2.999399940239843,
+            -3.126079156389563
+          ],
+          "final_odom_pose": [
+            0.0482857591168476,
+            0.018519153126586804,
+            -3.135552290805945
+          ],
+          "final_command": [
+            41.81,
+            44.62090666200001,
+            0.0,
+            0.0
+          ]
+        },
+        "unexpected_fixture_collision_count": 0,
+        "depot_error_m": 0.04868794237581348,
+        "passed": true,
+        "states": [
+          [
+            0.0,
+            "WAIT_SCAN"
+          ],
+          [
+            0.161,
+            "TRACKING"
+          ]
+        ],
+        "scan_samples": 419,
+        "tf_frames": [
+          [
+            "odom",
+            "warehouse_robot/base_link"
+          ],
+          [
+            "warehouse_robot/base_link",
+            "warehouse_robot/base_link/lidar"
+          ],
+          [
+            "world",
+            "odom"
+          ]
+        ],
+        "single_velocity_publisher": true,
+        "launch_exit": 0
+      },
+      "result_sha256": "ca2712636c02c5ff06ae82f389f40b7a719894cb86fc8c0a1beb8cebf48f4a10",
+      "command_log_sha256": "fb2e175819361d8323561737cd7ad3d6d2b402b83a45dc246fae5ea68844a690",
+      "physical_log_sha256": "46c8e52982698451efd11b7abc0135655886190d755d1f1557841f12985a5952"
+    },
+    "detour": {
+      "result": {
+        "case": "detour",
+        "stop": {
+          "physical_samples": 17283,
+          "max_physical_gap_seconds": 0.019000000000005457,
+          "sampled_collision_count": 0,
+          "rest_seconds": 5.008,
+          "rest_displacement_m": 0.0,
+          "rest_speed_m_s": 0.0,
+          "rest_yaw_rad": 0.0,
+          "stopped": true,
+          "final_physical_pose": [
+            -3.95114161092764,
+            -2.9998384974311985,
+            3.141592540349638
+          ],
+          "final_odom_pose": [
+            0.02924306712721863,
+            0.0009587028108569719,
+            3.1320804628300465
+          ],
+          "final_command": [
+            294.968,
+            297.69709806200007,
+            0.0,
+            0.0
+          ]
+        },
+        "min_box_center_distance_m": 0.9922236585410995,
+        "unexpected_fixture_collision_count": 0,
+        "depot_error_m": 0.04885865599692498,
+        "passed": true,
+        "states": [
+          [
+            0.0,
+            "WAIT_SCAN"
+          ],
+          [
+            0.14600000000000002,
+            "TRACKING"
+          ],
+          [
+            0.197,
+            "BLOCKED: r0c0 r1c0"
+          ],
+          [
+            0.749,
+            "REPLANNED: r0c0; closures=(('r0c0', 'r1c0'),)"
+          ],
+          [
+            0.796,
+            "TRACKING"
+          ]
+        ],
+        "scan_samples": 2950,
+        "tf_frames": [
+          [
+            "odom",
+            "warehouse_robot/base_link"
+          ],
+          [
+            "warehouse_robot/base_link",
+            "warehouse_robot/base_link/lidar"
+          ],
+          [
+            "world",
+            "odom"
+          ]
+        ],
+        "single_velocity_publisher": true,
+        "launch_exit": 0
+      },
+      "result_sha256": "1407fe52e08ec966dc83c9756b3babeb12b0c99f2e2ca222eab9088d52280ce2",
+      "command_log_sha256": "90fee9f10700ce8422464ab50834b9bdce06ec40eb4d16aa4003709c62529bb5",
+      "physical_log_sha256": "02c0490ceb4f9e5c07564d56fabc3092121f954a11357954e83eb0a1e1b46fd5"
+    },
+    "unreachable": {
+      "result": {
+        "case": "unreachable",
+        "stop": {
+          "physical_samples": 442,
+          "max_physical_gap_seconds": 0.018000000000000682,
+          "sampled_collision_count": 0,
+          "rest_seconds": 5.010000000000001,
+          "rest_displacement_m": 0.0,
+          "rest_speed_m_s": 0.0,
+          "rest_yaw_rad": 0.0,
+          "stopped": true,
+          "final_physical_pose": [
+            -4,
+            -3,
+            5.363909780873433e-22
+          ],
+          "final_odom_pose": [
+            -4.709837115421743e-19,
+            4.93412529475031e-37,
+            -1.1210963823485817e-18
+          ],
+          "final_command": [
+            7.462,
+            10.126300784000023,
+            0.0,
+            0.0
+          ]
+        },
+        "min_box_center_distance_m": 1.0,
+        "unexpected_fixture_collision_count": 0,
+        "passed": true,
+        "states": [
+          [
+            0.0,
+            "WAIT_SCAN"
+          ],
+          [
+            0.114,
+            "TRACKING"
+          ],
+          [
+            0.166,
+            "BLOCKED: r0c0 r1c0"
+          ],
+          [
+            0.767,
+            "REPLANNED: r0c0; closures=(('r0c0', 'r1c0'),)"
+          ],
+          [
+            0.8130000000000001,
+            "TRACKING"
+          ],
+          [
+            0.8640000000000001,
+            "BLOCKED: r0c0 r0c1"
+          ],
+          [
+            1.463,
+            "HOLD: Resume unavailable: mission leg 1 (r0c0 -> r1c0) is unreachable"
+          ]
+        ],
+        "scan_samples": 75,
+        "tf_frames": [
+          [
+            "odom",
+            "warehouse_robot/base_link"
+          ],
+          [
+            "warehouse_robot/base_link",
+            "warehouse_robot/base_link/lidar"
+          ],
+          [
+            "world",
+            "odom"
+          ]
+        ],
+        "single_velocity_publisher": true,
+        "launch_exit": 0
+      },
+      "result_sha256": "65b76861363c3b8bfb500230cca834d10a42d9a013e8d86938d7aa0da6cf20d2",
+      "command_log_sha256": "fab79b105c8a72d908ae0a0cc4e311c7e1ab37dd051826a1351bdeb18c684e84",
+      "physical_log_sha256": "34b8be857b4dd885923cec82b1d2d8639d81ae591cb5a9196d2a003d080510ca"
+    },
+    "mid_edge": {
+      "result": {
+        "case": "mid_edge",
+        "fixture_spawn_sim": 24.306,
+        "stop": {
+          "physical_samples": 10749,
+          "max_physical_gap_seconds": 0.019000000000005457,
+          "sampled_collision_count": 0,
+          "rest_seconds": 5.001,
+          "rest_displacement_m": 0.0,
+          "rest_speed_m_s": 0.0,
+          "rest_yaw_rad": 0.0,
+          "stopped": true,
+          "final_physical_pose": [
+            -3.950960801703956,
+            -2.999821127773316,
+            3.1415925340778625
+          ],
+          "final_odom_pose": [
+            0.0009793087535779513,
+            0.05872517214816355,
+            3.115478009268832
+          ],
+          "final_command": [
+            183.456,
+            186.291433621,
+            0.0,
+            0.0
+          ]
+        },
+        "min_box_center_distance_m": 0.7726372201110194,
+        "unexpected_fixture_collision_count": 0,
+        "depot_error_m": 0.049039524516375686,
+        "passed": true,
+        "states": [
+          [
+            0.0,
+            "WAIT_SCAN"
+          ],
+          [
+            0.111,
+            "TRACKING"
+          ],
+          [
+            24.62,
+            "BLOCKED: r0c0 r1c0"
+          ],
+          [
+            25.318,
+            "RECOVERING: r1c0"
+          ],
+          [
+            33.218,
+            "REPLAN_WAIT_REST: r1c0"
+          ],
+          [
+            33.819,
+            "REPLANNED: r1c0; closures=(('r0c0', 'r1c0'),)"
+          ],
+          [
+            33.868,
+            "TRACKING"
+          ]
+        ],
+        "scan_samples": 1835,
+        "tf_frames": [
+          [
+            "odom",
+            "warehouse_robot/base_link"
+          ],
+          [
+            "warehouse_robot/base_link",
+            "warehouse_robot/base_link/lidar"
+          ],
+          [
+            "world",
+            "odom"
+          ]
+        ],
+        "single_velocity_publisher": true,
+        "launch_exit": 0
+      },
+      "result_sha256": "5902dddbefe8e7dccfe9fe794bc6603f407e07a6241fbe44ea307776d467bbc7",
+      "command_log_sha256": "a7132200c7d9cf60eec936e809a1699524d2e3546e7cca73becb4a67e088b66b",
+      "physical_log_sha256": "eb6b599bbebeec70fad962bd62b7954c30c758180a50c278e8b4d5d1f3a6aa57"
+    },
+    "scan_loss": {
+      "result": {
+        "case": "scan_loss",
+        "scan_loss_sim": 1.184,
+        "scan_restored_after_fault": true,
+        "stop": {
+          "physical_samples": 445,
+          "max_physical_gap_seconds": 0.018000000000000682,
+          "sampled_collision_count": 0,
+          "rest_seconds": 5.011,
+          "rest_displacement_m": 0.0,
+          "rest_speed_m_s": 0.0,
+          "rest_yaw_rad": 0.0,
+          "stopped": true,
+          "final_physical_pose": [
+            -3.7975000001778816,
+            -3.000000000000019,
+            -1.701303597975977e-12
+          ],
+          "final_odom_pose": [
+            0.20250000000000873,
+            -3.330156881507041e-14,
+            -2.1084297446312363e-12
+          ],
+          "final_command": [
+            7.542,
+            10.237458985999979,
+            0.0,
+            0.0
+          ]
+        },
+        "unexpected_fixture_collision_count": 0,
+        "passed": true,
+        "states": [
+          [
+            0.0,
+            "WAIT_SCAN"
+          ],
+          [
+            0.14700000000000002,
+            "TRACKING"
+          ],
+          [
+            1.5470000000000002,
+            "FAULT: LiDAR or scan-aligned odometry stale/unavailable"
+          ]
+        ],
+        "scan_samples": 76,
+        "tf_frames": [
+          [
+            "odom",
+            "warehouse_robot/base_link"
+          ],
+          [
+            "warehouse_robot/base_link",
+            "warehouse_robot/base_link/lidar"
+          ],
+          [
+            "world",
+            "odom"
+          ]
+        ],
+        "single_velocity_publisher": true,
+        "launch_exit": 0
+      },
+      "result_sha256": "68b65eb7874ae05d21dd60f25c2a8f13c8110ab71cebc79d733f0cb7a6877155",
+      "command_log_sha256": "f904ef9285e0d0fd29282db4bbe9e7e13fc856adcb75aea63c0111648b418a31",
+      "physical_log_sha256": "559ff14761609b63cfdc8fcb1511314f8f9a27449c19a122c887c504838476bb"
+    },
+    "recovery_scan_loss": {
+      "result": {
+        "case": "recovery_scan_loss",
+        "fixture_spawn_sim": 24.336,
+        "recovery_motion_confirmed": true,
+        "scan_loss_sim": 25.301,
+        "scan_restored_after_fault": true,
+        "post_fault_nonzero_commands": 0,
+        "stop": {
+          "physical_samples": 1858,
+          "max_physical_gap_seconds": 0.018000000000000682,
+          "sampled_collision_count": 0,
+          "rest_seconds": 5.008,
+          "rest_displacement_m": 0.0,
+          "rest_speed_m_s": 0.0,
+          "rest_yaw_rad": 0.0,
+          "stopped": true,
+          "final_physical_pose": [
+            -4.0199066843989755,
+            -1.2266651807358224,
+            -1.426013556623043
+          ],
+          "final_odom_pose": [
+            -0.028068642513920983,
+            1.7734846250967524,
+            -1.4227663449878725
+          ],
+          "final_command": [
+            31.65,
+            34.47836337500007,
+            0.0,
+            0.0
+          ]
+        },
+        "min_box_center_distance_m": 0.7735909891544042,
+        "unexpected_fixture_collision_count": 0,
+        "passed": true,
+        "states": [
+          [
+            0.0,
+            "WAIT_SCAN"
+          ],
+          [
+            0.14700000000000002,
+            "TRACKING"
+          ],
+          [
+            24.654,
+            "BLOCKED: r0c0 r1c0"
+          ],
+          [
+            25.301,
+            "RECOVERING: r1c0"
+          ],
+          [
+            25.651,
+            "FAULT: LiDAR or scan-aligned odometry stale/unavailable"
+          ]
+        ],
+        "scan_samples": 317,
+        "tf_frames": [
+          [
+            "odom",
+            "warehouse_robot/base_link"
+          ],
+          [
+            "warehouse_robot/base_link",
+            "warehouse_robot/base_link/lidar"
+          ],
+          [
+            "world",
+            "odom"
+          ]
+        ],
+        "single_velocity_publisher": true,
+        "launch_exit": 0
+      },
+      "result_sha256": "61d29cae80d15cd30020386a0a4793118502ec63b72149428a8dc8053b3944d9",
+      "command_log_sha256": "74d74229572a52e89197ce505e420e7d65815fab947d2306757f2c9707f3f767",
+      "physical_log_sha256": "f0e6f1e9ad5262be0969230d224139d3d12a982e0f70994b23edeed91b2a50a2",
+      "nonzero_commands_after_fault_plus_0_1_sim_s": 0
+    }
+  },
+  "total_physical_samples": 33228,
+  "artifact_id": 16280746696,
+  "artifact_expires_at": "2027-01-08T12:02:29Z",
+  "scope": "All six autonomous scenarios on one source revision; independently verified downloaded artifacts. Physical simulation, not hardware safety certification."
+}

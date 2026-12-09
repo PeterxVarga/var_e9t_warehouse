@@ -86,13 +86,12 @@ For the tested three-request mission, NN + 2-opt reduced planned distance by 25%
 
 | Validation | Recorded result |
 | --- | --- |
-| Regression tests (fixed candidate, isolated VPS) | 988/988; zero failures, errors or skips |
-| Physical fail-closed checks (fixed candidate) | 3/3 passed, including loss during recovery |
-| Autonomous headless cases | Six scenarios demonstrated across recorded source revisions |
+| Regression tests (full hosted CI) | 988/988; zero failures, errors or skips |
+| Physical autonomous scenarios (full hosted CI) | 6/6 passed on one source revision; 33,228 physical samples, zero sampled collisions |
 | Graphical mid-edge recovery | 14,598 physical samples, zero sampled collisions, 4.82 cm depot error |
 | One-command mid-edge reproduction | Passed fresh build and full mission |
 
-[Recovery fault before/after evidence](docs/recovery-fault-validation-20261209.json) · [Measurement methods, source revisions and limitations](docs/validation.md) · [Ordering benchmark](docs/ordering-comparison.md) · [GitHub Actions](https://github.com/PeterxVarga/var_e9t_warehouse/actions/workflows/ros2-validation.yml).
+[Full CI qualification](docs/full-ci-validation-20261209.json) · [Recovery fault before/after evidence](docs/recovery-fault-validation-20261209.json) · [Measurement methods, source revisions and limitations](docs/validation.md) · [Ordering benchmark](docs/ordering-comparison.md) · [GitHub Actions](https://github.com/PeterxVarga/var_e9t_warehouse/actions/workflows/ros2-validation.yml).
 
 ## Scope
 

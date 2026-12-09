@@ -46,6 +46,21 @@ The [December 9 GitHub Actions run](https://github.com/PeterxVarga/var_e9t_wareh
 
 A targeted ROS callback test and physical simulation reproduced unintended recovery motion after LiDAR loss. The corrected shared control tick preserves terminal states. On the fixed candidate, the full 988-test regression suite and all three physical fail-closed checks passed in an isolated VPS container. The recovery-loss experiment observed zero nonzero commands after fault and scan restoration, versus 126 in the original full command log (same 0.1 simulation-second offset). See [before/after measurements](recovery-fault-validation-20261209.json). The earlier successful completion scenarios and graphical recording remain evidence of their respective source revisions, not a new complete six-case run.
 
+## Full six-scenario hosted qualification (December 9)
+
+The [complete GitHub Actions run](https://github.com/PeterxVarga/var_e9t_warehouse/actions/runs/48295426348) qualified commit ad1a3d352fc6557e5875b9fe3b2ad2fb0ddc2031: all four packages built, 988 regression tests passed (458 planning and 530 control), and all six physical cases passed with clean launch and runner exits. The downloaded XML, per-case JSON and recovery command log were checked independently.
+
+| Case | Physical pose samples | Verified rest (simulation s) | Depot error |
+| --- | ---: | ---: | ---: |
+| Normal | 2,451 | 5.012 | 4.87 cm |
+| Static detour | 17,283 | 5.008 | 4.89 cm |
+| Unreachable | 442 | 5.010 | N/A (hold) |
+| Mid-edge recovery | 10,749 | 5.001 | 4.90 cm |
+| Scan loss | 445 | 5.011 | N/A (fault) |
+| Recovery scan loss | 1,858 | 5.008 | N/A (fault) |
+
+Across 33,228 physical samples there were no sampled collisions with static obstacles or injected fixtures. After the recovery-loss fault and scan restoration, no new nonzero motion commands were observed. The complete [retained qualification record](full-ci-validation-20261209.json) includes the exact source tree, image ID, per-scenario results and report/log checksums. Original raw artifacts are downloadable until their retention expires (2027-01-08).
+
 ## Limits
 
 The project uses a known map, ideal simulated IMU and simulated pickup service. The LiDAR mode is restricted to low-speed planar obstacle handling. A sampled clearance check does not prove continuous collision freedom or hardware safety. An unreachable mission or missing valid sensor data is expected to stop the robot, not to complete the mission.
