@@ -12,9 +12,17 @@ collect() {
     trap - EXIT
     set +e
     if [[ -d log ]]; then cp -a log /evidence/colcon-log; fi
-    if [[ -d build ]]; then
-        find build -type f -path '*/test_results/*' -exec cp --parents {} /evidence/ \;
-    fi
+    # ament_python writes pytest.xml directly below each package build dir.
+    # Fail an otherwise successful run if its required evidence is missing.
+    for package in warehouse_planning warehouse_control; do
+        report="build/$package/pytest.xml"
+        if [[ -s "$report" ]]; then
+            cp --parents "$report" /evidence/ || status=1
+        elif (( status == 0 )); then
+            echo "Missing test report: $report" >&2
+            status=1
+        fi
+    done
     printf '%s\n' "$status" > /evidence/validation-exit.txt
     exit "$status"
 }
