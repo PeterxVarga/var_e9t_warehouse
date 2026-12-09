@@ -35,12 +35,18 @@ The [simulation launch](../src/warehouse_sim/launch/simulation.launch.py) starts
 
 - The IMU and wheel odometry subscriptions use the sensor-data QoS profile (best effort). The controller's odometry subscriber uses best effort and depth 1.
 - Velocity commands use reliable, volatile QoS, depth 1. RViz plan markers use reliable, transient-local QoS, depth 1, so a late subscriber can receive the latest plan.
-- The planner uses the world frame; the controller and RViz plan markers use `odom` with the known spawn transform. A complete TF tree is not published.
+- The planner uses the world frame; the controller and RViz plan markers use `odom` with the known spawn transform. In optional LiDAR mode the controller publishes the navigation TF chain: world → odom → warehouse_robot/base_link → warehouse_robot/base_link/lidar. The default manual mode does not publish that chain.
 - The controller checks fresh feedback and commands zero on a detected fault. This is not a drive-side watchdog and does not guarantee stopping if the command bridge fails.
 - Pause and resume use request/response services. A resume with closures checks the stopped pose, fresh odometry, the declared node and a valid replacement plan before continuing.
 
 See the [integrated demo](integrated-warehouse-demo.md) for the actual service commands and the [benchmark](ordering-comparison.md) for measurement details.
 
+## LiDAR and autonomous replanning
+
+The simulated 360-degree GPU LiDAR publishes at 10 Hz through a dedicated Gazebo-to-ROS bridge. The [obstacle geometry](../src/warehouse_control/warehouse_control/obstacle_geometry.py) validates scan coverage and aligns observations with odometry; the [supervisor](../src/warehouse_control/warehouse_control/obstacle_supervisor.py) checks the active aisle, stops, recovers to a known node and invokes the existing atomic replanning logic. It is part of the mission controller, not an independent velocity publisher.
+
+The test harness supplies a physical obstacle only. The supervisor uses scan returns and odometry, not simulator truth. RViz displays scan points, the accepted plan and the closed edge. See [autonomous obstacle mode](autonomous-obstacles.md) for thresholds, TF, state transitions and limitations.
+
 ## Implementation and sources
 
-The repository contains Python implementations of graph planning, ordering, mission logic, odometry and waypoint control, plus the warehouse and robot SDF models. ROS 2 supplies communication and runtime infrastructure; Gazebo supplies simulation, the DiffDrive plugin and IMU sensor. The algorithm papers in the [README](../README.md#references) are background references, not claims that their source code was copied. ChatGPT and Codex assisted with parts of the implementation, tests and documentation.
+The repository contains Python implementations of graph planning, ordering, mission logic, odometry and waypoint control, plus the warehouse and robot SDF models. ROS 2 supplies communication and runtime infrastructure; Gazebo supplies simulation, the DiffDrive plugin and IMU sensor. The algorithm papers in the [README](../README.md#references) are background references, not claims that their source code was copied.

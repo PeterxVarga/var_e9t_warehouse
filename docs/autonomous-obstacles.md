@@ -43,6 +43,6 @@ See [versioned validation evidence](autonomy-validation-20261208.json) for the s
 
 - The pre-guard revision passed all five physical scenarios. The stricter revision passed 987 regression tests (including 14 new tests), with no failures, errors or skips.
 - Normal travel, unreachable-route hold and scan-loss hold passed on the stricter revision. The final diagnostic revision, with identical motion logic, also passed the full mid-edge obstacle, recovery, replanning and depot-return scenario (13,111 physical pose samples, zero sampled collisions, 4.74 cm depot error).
-- Full static-detour completion remains unqualified on the stricter revision: attempts under concurrent VPS load stopped on the scan/odometry freshness guard. The precise triggering timing condition was not isolated. The guard was not relaxed. Repeat this scenario in isolation before merging.
-- Both legacy manual integration scenarios passed. The new RViz profile and new graphical recording have not been qualified.
+- Full static-detour completion passed in isolation on commit `0da5e09`: 20,022 physical samples, no sampled collisions, 4.86 cm depot error, 5.007 s final rest. Earlier concurrent VPS attempts stopped on the freshness guard. The exact timing cause was not isolated; no guard was relaxed.
+- Both legacy manual integration scenarios passed. The graphical mid-edge recovery on commit `0da5e09` also passed: 14,598 physical samples, no sampled collisions, 4.82 cm depot error, 5.008 s final rest; launch and recorder exited 0. [Final evidence](autonomy-final-results.json) · [81-second demo](videos/warehouse-autonomous-demo.mp4).
 - Simulation evidence is not a continuous collision-freedom proof or a real-hardware safety certification.
