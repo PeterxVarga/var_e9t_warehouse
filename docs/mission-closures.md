@@ -1,11 +1,12 @@
-# Paused mission replanning with logical closures
+# Manual paused mission replanning with logical closures
+
+This page documents manual service calls in the default mode. For automatic detection and guarded mid-edge recovery, see the [LiDAR mode](autonomous-obstacles.md).
 
 The demonstrated flow is mission → pause → provide all logical closures →
 plan a detour → resume → finish remaining original requests → return to depot.
 Closures are manually supplied planning data. No sensor detects an obstacle,
 no physical obstacle is inserted into Gazebo, and no hardware safety guarantee
-is made. Resume requires an explicit graph node; intermediate edge positions
-are unsupported.
+is made. Resume requires an explicit graph node; the manual resume service does not accept intermediate edge positions.
 
 ## Interfaces and transaction
 

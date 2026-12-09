@@ -1,4 +1,6 @@
-# Warehouse demo — felvételi forgatókönyv
+# Warehouse demo — kézi folyosólezárás felvételi forgatókönyve
+
+Ez a kézi mód útmutatója (`lidar:=false`). Az automatikus akadályérzékelést az [autonóm mód](autonomous-obstacles.md) dokumentálja.
 
 A bemutató a meglévő **Gazebo Fortress + RViz + ROS 2 Humble** integrált launchot
 használja. Az új `scripts/warehouse_demo_assistant.py` **nem** tervez útvonalat,

@@ -1,35 +1,27 @@
-# Project documentation
+# Documentation
 
-Start with the [main README](../README.md) for the package overview, build commands, ROS interfaces and results.
+Start with the [project README](../README.md) for a brief overview, recorded demonstration and quick start.
 
-## Using the project
+## Current system
 
-- [One-command autonomous validation](autonomous-obstacles.md#one-command-validation): reproduce the physical obstacle experiment without a desktop session.
+| Page | Contents |
+| --- | --- |
+| [Run and reproduce](usage.md) | Container setup, interactive launches, arguments and regression tests |
+| [Architecture and interfaces](system.md) | Graph planning, controller, ROS topics, services, QoS and TF |
+| [Autonomous obstacle mode](autonomous-obstacles.md) | One-command validation, LiDAR, recovery, replanning and operating limits |
+| [Validation and results](validation.md) | Measurements, CI evidence, source revisions and limitations |
+| [Ordering benchmark](ordering-comparison.md) | Detailed graph-optimization benchmark and reproduction |
 
-- [How the project works](system.md): algorithms, actual routes, source files, ROS communication and limits.
-- [Autonomous obstacle mode](autonomous-obstacles.md): LiDAR, TF, recovery, replanning, reproduction and safety limits.
-- [Final autonomous results](autonomy-final-results.json): isolated detour and recorded graphical recovery.
-- [Autonomous demo (MP4)](videos/warehouse-autonomous-demo.mp4) and [manual demo (MP4)](videos/warehouse-demo.mp4).
+## Manual closure mode
 
-- [Integrated warehouse demo](integrated-warehouse-demo.md): launch arguments, ROS service calls and validation.
-- [Graphical demo walkthrough](warehouse-demo-video-walkthrough.md): Gazebo, RViz and the interactive operator helper.
-- [Ordering comparison](ordering-comparison.md): fixed examples, 100 generated missions and benchmark reproduction.
-- [Mission closures](mission-closures.md): replanning API and service behavior.
+The default launch retains the manual mode. For the autonomous mode use the [LiDAR guide](autonomous-obstacles.md).
 
-## Historical experiments and reproducibility
+- [Integrated manual example](integrated-warehouse-demo.md)
+- [Manual service contract](mission-closures.md)
+- [Graphical manual walkthrough](warehouse-demo-video-walkthrough.md)
 
-The following notes preserve the original development experiments, including earlier configurations and failed trials. For current usage, follow the README and integrated demo and autonomous obstacle mode above rather than historical commands.
+## Engineering history
 
-- [Earlier detailed technical reference](warehouse-technical-reference.md) (pre-LiDAR development reference)
-- [Odometry diagnostics](odometry-diagnostics.md)
-- [Route following](route-following-validation.md)
-- [IMU odometry integration](imu-odometry-integration.md)
-- [Mission execution](mission-execution-validation.md)
-- [Mission pause](mission-pause-validation.md)
-- [Mission resume](mission-resume-validation.md)
-- [Closure validation](mission-closures-validation.md)
-- [Estimator shutdown](imu-estimator-shutdown.md)
-- [Earlier manual validation](final-validation.md)
-- [Autonomy qualification attempts](autonomy-validation-20261208.json), including failed trials
+[Historical experiments and technical reference](history.md) indexes the original development records and numerical evidence. Those files remain at their original locations so their commands, source references and existing links continue to work.
 
-The JSON result files beside these notes contain recorded measurements from the corresponding experiments. They are retained for reproducibility.
+The current validation page, not an earlier experiment, is the entry point for measured outcomes.

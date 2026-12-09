@@ -39,7 +39,29 @@ The [simulation launch](../src/warehouse_sim/launch/simulation.launch.py) starts
 - The controller checks fresh feedback and commands zero on a detected fault. This is not a drive-side watchdog and does not guarantee stopping if the command bridge fails.
 - Pause and resume use request/response services. A resume with closures checks the stopped pose, fresh odometry, the declared node and a valid replacement plan before continuing.
 
-See the [integrated demo](integrated-warehouse-demo.md) for the actual service commands and the [benchmark](ordering-comparison.md) for measurement details.
+See the [manual-closure example](integrated-warehouse-demo.md) for the actual service commands and the [benchmark](ordering-comparison.md) for measurement details.
+
+## ROS 2 interface reference
+
+| Topic | Message type |
+| --- | --- |
+| `/warehouse/odom` | `nav_msgs/msg/Odometry` |
+| `/warehouse/imu` | `sensor_msgs/msg/Imu` |
+| `/warehouse/imu_odom` | `nav_msgs/msg/Odometry` |
+| `/warehouse/cmd_vel` | `geometry_msgs/msg/Twist` |
+| `/warehouse/mission_plan_markers` | `visualization_msgs/msg/MarkerArray` |
+| `/clock` | `rosgraph_msgs/msg/Clock` |
+| `/warehouse/scan` (LiDAR mode) | `sensor_msgs/msg/LaserScan` |
+| `/warehouse/autonomy_state` (LiDAR mode) | `std_msgs/msg/String` |
+| `/tf`, `/tf_static` (LiDAR mode) | `tf2_msgs/msg/TFMessage` |
+
+| Service | Type |
+| --- | --- |
+| `/warehouse/pause_mission` | `std_srvs/srv/Trigger` |
+| `/warehouse/resume_mission` | `warehouse_interfaces/srv/ResumeMission` |
+| `/warehouse/resume_mission_with_closures` | `warehouse_interfaces/srv/ResumeMissionWithClosures` |
+
+See the [launch arguments](usage.md#launch-arguments) for the integrated launch configuration.
 
 ## LiDAR and autonomous replanning
 

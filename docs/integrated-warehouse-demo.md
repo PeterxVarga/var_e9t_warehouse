@@ -1,4 +1,6 @@
-# Integrated warehouse simulation demonstration
+# Integrated warehouse simulation — manual closure mode
+
+This page covers the default manual mode (`lidar:=false`), not the optional [autonomous obstacle mode](autonomous-obstacles.md).
 
 For the **video-friendly operator workflow**, use
 [the guided recording steps](warehouse-demo-video-walkthrough.md). It pauses
@@ -8,7 +10,7 @@ remain available as a fallback.
 
 This scenario starts the existing Gazebo Fortress warehouse, ROS/Gazebo bridges,
 IMU/wheel heading odometry, mission controller and optionally RViz from one ROS
-launch. It **does not** add obstacle sensing, a physical blockage, hardware
+launch. In this manual-mode example it **does not** add obstacle sensing, a physical blockage, hardware
 localization, or a TF broadcaster. Closures are manually entered **logical**
 graph edges. The simulated IMU reports ideal world-referenced orientation;
 wheel distance errors and unknown pose uncertainty remain.
