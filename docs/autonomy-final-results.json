@@ -1,0 +1,172 @@
+{
+  "source_commit": "0da5e09767d4241b93f676b3384e6219ea1116b3",
+  "date": "2026-12-08",
+  "environment": "Isolated VPS ROS 2 Humble / Gazebo Fortress containers; Xvfb and software rendering",
+  "static_detour": {
+    "case": "detour",
+    "stop": {
+      "physical_samples": 20022,
+      "max_physical_gap_seconds": 0.01899999999999835,
+      "sampled_collision_count": 0,
+      "rest_seconds": 5.007000000000001,
+      "rest_displacement_m": 0.0,
+      "rest_speed_m_s": 0.0,
+      "rest_yaw_rad": 0.0,
+      "stopped": true,
+      "final_physical_pose": [
+        -3.951394315548779,
+        -2.9998609140499815,
+        3.141592534818288
+      ],
+      "final_odom_pose": [
+        0.02917213129577426,
+        0.0009452767723388519,
+        3.132243656750628
+      ],
+      "final_command": [
+        295.019,
+        354.5317826177925,
+        0.0,
+        0.0
+      ]
+    },
+    "min_box_center_distance_m": 0.9922023830400775,
+    "unexpected_fixture_collision_count": 0,
+    "depot_error_m": 0.04860588344915811,
+    "passed": true,
+    "states": [
+      [
+        0.0,
+        "WAIT_SCAN"
+      ],
+      [
+        0.127,
+        "TRACKING"
+      ],
+      [
+        0.154,
+        "BLOCKED: r0c0 r1c0"
+      ],
+      [
+        0.679,
+        "REPLANNED: r0c0; closures=(('r0c0', 'r1c0'),)"
+      ],
+      [
+        0.7120000000000001,
+        "TRACKING"
+      ]
+    ],
+    "scan_samples": 2951,
+    "tf_frames": [
+      [
+        "odom",
+        "warehouse_robot/base_link"
+      ],
+      [
+        "warehouse_robot/base_link",
+        "warehouse_robot/base_link/lidar"
+      ],
+      [
+        "world",
+        "odom"
+      ]
+    ],
+    "single_velocity_publisher": true,
+    "launch_exit": 0
+  },
+  "graphical_mid_edge": {
+    "case": "mid_edge",
+    "fixture_spawn_sim": 24.317,
+    "stop": {
+      "physical_samples": 14598,
+      "max_physical_gap_seconds": 0.019000000000005457,
+      "sampled_collision_count": 0,
+      "rest_seconds": 5.008,
+      "rest_displacement_m": 0.0,
+      "rest_speed_m_s": 0.0,
+      "rest_yaw_rad": 0.0,
+      "stopped": true,
+      "final_physical_pose": [
+        -3.9518047890096604,
+        -2.9997944749914867,
+        3.141592545341219
+      ],
+      "final_odom_pose": [
+        -0.00014592406122779147,
+        0.060991017434421556,
+        3.1162352937521605
+      ],
+      "final_command": [
+        183.535,
+        292.9919792730361,
+        0.0,
+        0.0
+      ]
+    },
+    "min_box_center_distance_m": 0.7620549143910832,
+    "unexpected_fixture_collision_count": 0,
+    "depot_error_m": 0.048195649211650614,
+    "passed": true,
+    "states": [
+      [
+        0.0,
+        "WAIT_SCAN"
+      ],
+      [
+        0.10500000000000001,
+        "TRACKING"
+      ],
+      [
+        24.744,
+        "BLOCKED: r0c0 r1c0"
+      ],
+      [
+        25.373,
+        "RECOVERING: r1c0"
+      ],
+      [
+        33.367,
+        "REPLAN_WAIT_REST: r1c0"
+      ],
+      [
+        33.937,
+        "REPLANNED: r1c0; closures=(('r0c0', 'r1c0'),)"
+      ],
+      [
+        33.97,
+        "TRACKING"
+      ]
+    ],
+    "scan_samples": 1836,
+    "tf_frames": [
+      [
+        "odom",
+        "warehouse_robot/base_link"
+      ],
+      [
+        "warehouse_robot/base_link",
+        "warehouse_robot/base_link/lidar"
+      ],
+      [
+        "world",
+        "odom"
+      ]
+    ],
+    "single_velocity_publisher": true,
+    "launch_exit": 0,
+    "layout": {
+      "gazebo": "0x00c00012",
+      "rviz": "0x00600014",
+      "ready_seconds": 1.878
+    },
+    "recorder_exit": 0,
+    "source_commit": "0da5e09767d4241b93f676b3384e6219ea1116b3",
+    "capture_seconds": 295.216
+  },
+  "media": {
+    "mp4_sha256": "53b790cbdbe0d697d64d7ce163d848fe80476046aba9a8271c6d8e673bb3d404",
+    "gif_sha256": "1cf2edd06b20349df2b4619ad27b74e5c13deb60440fdf6b5f5d4dd439a093fa",
+    "duration_seconds": 80.917,
+    "note": "Real screen capture, edited with labeled acceleration. Test harness inserts physical box; it does not command robot or supply closure."
+  }
+}
