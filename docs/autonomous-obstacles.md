@@ -33,7 +33,8 @@ The default is `mid_edge`. Other supported arguments are:
 | `detour` | Existing physical obstacle detected before entry; complete alternative route |
 | `normal` | Complete without an obstacle or false closure |
 | `unreachable` | No viable route; remain stopped |
-| `scan_loss` | Stop on missing scans; do not restart after transport restoration |
+| `scan_loss` | Stop on missing scans during normal travel; do not restart after transport restoration |
+| `recovery_scan_loss` | Interrupt the LiDAR during active mid-edge recovery; require a latched fault and no renewed velocity after restoration |
 
 For example, `bash scripts/run_autonomous_demo.sh scan_loss` checks the fail-closed behavior. A user session on a rootless server without a systemd user manager can select Podman's supported alternate cgroup manager with `PODMAN_CGROUP_MANAGER=cgroupfs`. This is not required for a normal desktop Podman installation.
 
@@ -55,7 +56,7 @@ Use a new isolated ROS domain and Ignition partition for each validation case. D
 python3 scripts/validate_autonomous_obstacles.py --case mid_edge --output /tmp/warehouse-mid-edge-fresh
 ```
 
-Other cases: `normal`, `detour`, `unreachable`, `scan_loss`. The mid-edge case inserts a physical obstacle after the pickup during the return; the scan-loss case suspends and restores only the isolated LiDAR bridge. Existing tests cover the original manual mode.
+Other cases: `normal`, `detour`, `unreachable`, `scan_loss`, `recovery_scan_loss`. The mid-edge case inserts a physical obstacle after the pickup during the return; both scan-loss cases suspend and restore only the isolated LiDAR bridge. The recovery variant first confirms a nonzero recovery command. Existing tests cover the original manual mode.
 
 ## Scope
 
@@ -85,3 +86,9 @@ Simulation evidence is not a continuous collision-freedom proof or a real-hardwa
 ## One-command reproduction on 2026-12-09
 
 A clean container build and the default mid-edge scenario passed using the new runner on a rootless VPS: all four packages built, 13,567 physical pose samples, zero sampled collisions, 4.86 cm depot error, 5.014 s verified final rest and exit code 0. See [the recorded result and source fingerprints](one-command-validation-20261209.json). This verifies the default runner path, not every optional argument on every host.
+
+## Recovery fault regression (2026-12-09)
+
+A scan interruption during active recovery exposed a terminal-state overwrite in the shared control tick: a safety callback set FAULT, but the normal tick tail restored RECOVERING while the recovery flag was still set. The fix returns immediately with zero velocity whenever the command calculation latches a terminal state. No sensing or motion thresholds changed.
+
+The original controller emitted 126 nonzero commands more than 0.1 simulation seconds after the observed fault in the physical trial. The fixed controller emitted zero by the same measurement, including after scan restoration, and remained stationary for 5.012 simulation seconds (2,101 physical pose samples; no sampled collisions). The complete regression suite passed 988 tests; all three physical fail-closed checks passed. The added recovery_scan_loss case runs in the default CI smoke suite. [Before/after evidence and source fingerprints](recovery-fault-validation-20261209.json).

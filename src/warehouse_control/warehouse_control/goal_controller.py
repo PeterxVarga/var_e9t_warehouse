@@ -129,6 +129,11 @@ class GoalController(Node):
         except ValueError as exc:
             self.transition('FAULT', str(exc))
             return
+        # A command hook may latch a terminal state while checking safety.
+        # Do not overwrite that state or publish the hook's motion command.
+        if self.state in ('FAULT', 'REACHED'):
+            self.publish_stop()
+            return
         if reached:
             self.transition('REACHED', 'position tolerance satisfied')
             return

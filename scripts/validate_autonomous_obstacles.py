@@ -26,7 +26,7 @@ from validate_route_following import Trial, RADIUS, distance
 from warehouse_planning.roadmap import Bounds, segment_intersects
 
 
-CASES = ('normal', 'detour', 'unreachable', 'mid_edge', 'scan_loss')
+CASES = ('normal', 'detour', 'unreachable', 'mid_edge', 'scan_loss', 'recovery_scan_loss')
 
 
 class AutonomyTrial(Trial):
@@ -93,6 +93,9 @@ class AutonomyTrial(Trial):
     def lose_scan(self):
         self.until(lambda: self.physical[-1][1] > -3.86 or 'FAULT:' in self.text(), timeout=45)
         assert self.physical[-1][1] > -3.86
+        self.suspend_scan_bridge()
+
+    def suspend_scan_bridge(self):
         # Only the dedicated LiDAR bridge in this disposable container.
         pids = []
         for pid in Path('/proc').iterdir():
@@ -112,7 +115,7 @@ class AutonomyTrial(Trial):
 
     def check_fixture_clearance(self):
         fixtures = []
-        if self.case in ('detour','unreachable','mid_edge'):
+        if self.case in ('detour','unreachable','mid_edge','recovery_scan_loss'):
             fixtures.append((-4., -2.))
         if self.case == 'unreachable':
             fixtures.append((-3., -3.))
@@ -148,10 +151,19 @@ class AutonomyTrial(Trial):
         self.until(lambda: {('world','odom'),('odom','warehouse_robot/base_link'),
                             ('warehouse_robot/base_link','warehouse_robot/base_link/lidar')}
                    <= self.frames, timeout=20)
-        if self.case == 'mid_edge':
+        if self.case in ('mid_edge', 'recovery_scan_loss'):
             self.spawn_mid_edge()
             self.wait_state('RECOVERING', 30)
-            self.wait_state('REPLANNED', 60)
+            if self.case == 'recovery_scan_loss':
+                # Confirm that the real controller has begun recovery motion
+                # before interrupting only the isolated sensor bridge.
+                recovering = next(t for t,s in self.states if s.startswith('RECOVERING'))
+                self.until(lambda: any(c[0] >= recovering and c[2:] != (0.,0.)
+                                       for c in self.commands), timeout=5)
+                self.result['recovery_motion_confirmed'] = True
+                self.suspend_scan_bridge()
+            else:
+                self.wait_state('REPLANNED', 60)
         elif self.case == 'scan_loss':
             self.lose_scan()
         elif self.case == 'detour':
@@ -159,16 +171,22 @@ class AutonomyTrial(Trial):
             self.wait_state('REPLANNED',30)
         elif self.case == 'unreachable':
             self.wait_state('HOLD: Resume unavailable:',50)
-        if self.case == 'scan_loss':
+        if self.case in ('scan_loss', 'recovery_scan_loss'):
             self.wait_state('FAULT: LiDAR or scan-aligned odometry stale/unavailable', 10)
             self.until(lambda: 'FAULT:' in self.text(), timeout=5)
             # Restore transport after the latched fault. Fresh scans must not
             # restart the robot; verify_stop measures continued physical rest.
+            self.until(lambda: self.commands and self.commands[-1][2:] == (0.,0.), timeout=5)
+            after_stop = len(self.commands)
             count = self.scans
             os.kill(self.suspended, signal.SIGCONT)
             self.suspended = None
             self.until(lambda: self.scans > count + 2, timeout=15)
             self.result['scan_restored_after_fault'] = True
+            if self.case == 'recovery_scan_loss':
+                self.result['post_fault_nonzero_commands'] = sum(
+                    c[2:] != (0.,0.) for c in self.commands[after_stop:])
+                assert self.result['post_fault_nonzero_commands'] == 0, 'recovery restarted after fault'
         elif self.case == 'unreachable':
             assert any('unreachable' in s for _,s in self.states if s.startswith('HOLD:'))
             assert 'FAULT:' not in self.text()
@@ -184,7 +202,16 @@ class AutonomyTrial(Trial):
             else:
                 assert 'AUTONOMY BLOCKED: r0c0 r1c0' in self.text()
                 assert self.closures and [(0.,0.),(0.,2.)] in self.closures, self.closures
-        self.result['stop'] = self.verify_stop(self.sim_time)
+        try:
+            self.result['stop'] = self.verify_stop(self.sim_time)
+        finally:
+            # Preserve the command count even if the physical-rest check fails.
+            if self.case == 'recovery_scan_loss':
+                self.result['post_fault_nonzero_commands'] = sum(
+                    c[2:] != (0.,0.) for c in self.commands[after_stop:])
+        if self.case == 'recovery_scan_loss':
+            assert self.result['post_fault_nonzero_commands'] == 0, 'recovery restarted after fault'
+            assert not any(s.startswith('REPLANNED') for _,s in self.states)
         self.check_fixture_clearance()
         if self.case in ('normal','detour','mid_edge'):
             self.result['depot_error_m'] = distance(self.physical[-1][1:3],(-4.,-3.))

@@ -1,0 +1,398 @@
+{
+  "date": "2026-12-09",
+  "environment": "Netcup VPS, isolated rootless Podman, ROS 2 Humble / Gazebo Fortress, Xvfb software rendering",
+  "image_id": "c550e54edee8648cdc7618cd81555b597d8fc05c0c619fa373f7bc5d54e4ff2b",
+  "baseline_source_commit": "29420f3b0c40107459043c6f451fe0e898db15e2",
+  "tested_candidate_tree": "4e1f1656dc4e9d70555006177c10b1d92c43561a",
+  "source_fingerprints": {
+    ".github/workflows/ros2-validation.yml": "34bd613a01618537549f274ba8ab62d93e2b4d5f9d8d3edac0454cd73ce0d34f",
+    "Containerfile": "91fdfc5ae801876fe607e5301c5fce2e56b56c0e1248b159f048e0cca2b43165",
+    "scripts/analyze_odometry.py": "5b78f67489b5177f4d8cba2280d06e879c54b4f2657835e7c265c211a5e1425e",
+    "scripts/ci_validate.sh": "c7382bbe21377485310d90f484c76dba6b3cc8e8c819708240626229d6ad479e",
+    "scripts/diagnose_odometry.py": "b966e0abdb3c5e4c31ce29a1e7ce4571b0dbfb4272e777cd4d56b2a45caa4880",
+    "scripts/fit_diffdrive_calibration.py": "3be63a63192b7dede874d1e62fc67ba817029a5b4a46aeacc33bed3753d097aa",
+    "scripts/report_odometry_diagnostics.py": "31bc5fcf8d0094ea0d6358f248a87ede00f98ad44641707d096aeedb02555a3e",
+    "scripts/run_autonomous_demo.sh": "3766df2128a43232e8081e9bb1d8f49ddd9d76dabf8aa4c94b7cc621de6f61e5",
+    "scripts/validate_autonomous_obstacles.py": "2b079d3cd864f72630634df010856751cc549760b00f8e52c3f0429e07345f0a",
+    "scripts/validate_mission_closures.py": "691343364cd424fc6e7157701ab2102b0ec3dcbe1ba9f1f64aa07fd649f8ae7c",
+    "scripts/validate_mission_execution.py": "4924356349fe3332b9b4da3551ad9afbb919ed8182144f2a64545ba91d2425fe",
+    "scripts/validate_mission_pause.py": "92a857f605c481870d132eaefdba7077d997715c1213ae84547ed3e9e220274b",
+    "scripts/validate_mission_resume.py": "d2ed69486bf297408489908906e1d34652b601988057d4307f37f98d8240d444",
+    "scripts/validate_route_following.py": "8dcd33ce2415c4cf540a75c0ec37d20edc79cfbed6a201776df04508477e23b4",
+    "scripts/validate_warehouse_demo.py": "f14f63e14ff9105e6f100153cc7fdf337c91e6fb6c7cd1462f17596f1b75c1c7",
+    "scripts/warehouse_demo_assistant.py": "2b4f7a3d871df0f345ce56ca2fc759b12b300469d45095e56f591218b46ccf22",
+    "scripts/warehouse_ordering_benchmark.py": "1816f15312585c6dc9549bc9e9d9d81d1b661926758e6e98c68542689c4065e7",
+    "src/warehouse_control/launch/heading_odometry.launch.py": "e82f9d8b3fb447962f1592ab773e1c07afa43ead1d8ca5bd54a27c093b2425f1",
+    "src/warehouse_control/launch/warehouse_demo.launch.py": "b28d0a982dbb87a9cee896304d42260493b316599a54ff61ee94c1f24cc9e82f",
+    "src/warehouse_control/package.xml": "e63c462c957ebb28989f2493399f6d4b35b455dc89e4a7f76df5ab5cd574267c",
+    "src/warehouse_control/resource/warehouse_control": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/warehouse_control/rviz/mission_plans.rviz": "eedf229e2b8e8e2caea6b227b4849c150f29d0af4594402ec99fd7312cc81db8",
+    "src/warehouse_control/rviz/mission_plans_lidar.rviz": "dadc78847f17e36ccad3a48302e9c0a0697feb95cde4cd5b7204d70c78a4eada",
+    "src/warehouse_control/setup.cfg": "5bd42284ac6dffbea1764c883375c46a807669cb61299db3566b55efa3616b45",
+    "src/warehouse_control/setup.py": "65f29c5eed8aa70743588654a68af23f47f42ea0356fbeb8d8c427abf558530f",
+    "src/warehouse_control/test/test_control.py": "d5a50ba5c8bc4e2f34046336875a9400440454bdc971d5f568a90743d868504d",
+    "src/warehouse_control/test/test_controller.py": "4b6dacca283b267c7d2edd7c334e5fde2331b8c633a47ad2d41120de0adf6903",
+    "src/warehouse_control/test/test_heading_odometry.py": "9a3cc3461a1696eca19ecf791185c5ade09b9eb2b7c2a46855b7f367862bb0c3",
+    "src/warehouse_control/test/test_heading_odometry_node.py": "8ea43b147d2cabc9b77e3aab2fbe6e135f3caec2e95ec98b7516bb77dd018d44",
+    "src/warehouse_control/test/test_heading_odometry_shutdown.py": "b740e6ec9502ac29f897c046d07325eb0f060404ece49d10276a199d31c02af7",
+    "src/warehouse_control/test/test_heading_odometry_shutdown_process.py": "5d14f000dd0c297b910fe40d8e36658607bc4a53facbea95aa8334e172e8c8d5",
+    "src/warehouse_control/test/test_mission_closures_service.py": "f0bdda004cec68c1dc36b14823990260876b6fef762c3e211449ada4d99c602a",
+    "src/warehouse_control/test/test_mission_controller.py": "87c2a174fb95d14007912b343b343df83522fc6f1d04ffc4e9e33cac385e81f7",
+    "src/warehouse_control/test/test_mission_execution.py": "1a3136396c068e7f2b2a50ee63fa4b1ea1dcdfc777d55e37444715df1138da22",
+    "src/warehouse_control/test/test_mission_pause.py": "5cd6a1828605a3d859dfda63c4fd9e11a0d81ab0c419866795563cafad70fc9b",
+    "src/warehouse_control/test/test_mission_pause_service.py": "5a2634beeb14fb1274cb08a5687ab0c1d48aec2ebbd01de4666d8d9f49f5acfe",
+    "src/warehouse_control/test/test_mission_resume.py": "58830981ab734ea5fdf90dbeb11505fdc545aeb03e06fc1f09428991ad5d49a6",
+    "src/warehouse_control/test/test_mission_resume_service.py": "309397e945817f8a1fe02d409246e8e2f3254205019773b7028c29551bae3fe5",
+    "src/warehouse_control/test/test_obstacle_geometry.py": "90305c0a7da2e16601e8ac102d9888d076dba67ffcea393043c69cf14ac7af41",
+    "src/warehouse_control/test/test_obstacle_supervisor.py": "6dbf2b35f44ca44f675056dd19fdb9068b74301d61a14cde15c7798397fefe7e",
+    "src/warehouse_control/test/test_route.py": "5da3ed53fe11070871268d0b8b4b08caa9f382344e31f37ba777125b44813313",
+    "src/warehouse_control/warehouse_control/__init__.py": "83e90a54fab08e70ab493cc14800fc4c54623174eb0bbf73011c1ee3f781b529",
+    "src/warehouse_control/warehouse_control/control.py": "4f99f4cd8d65d1b47179cff86d3ec15e1323021c94f233c5c7005675cf6003f6",
+    "src/warehouse_control/warehouse_control/goal_controller.py": "553effc943f4be5378f0ec0856dbf222b1b134180305240124e84c617813a421",
+    "src/warehouse_control/warehouse_control/heading_odometry.py": "cf691685c5db1cfb9786c486736db4619fdd6cf6ceec1add8dff259c72f78f60",
+    "src/warehouse_control/warehouse_control/heading_odometry_node.py": "efd27674848e84e6ebb20e832eca440272b92e9284474966d335aff4667d69be",
+    "src/warehouse_control/warehouse_control/mission.py": "1cf97cc9dac0b4eff6fd7b7d6fb942f673b3a7d6ff92da13079e2792e26ef0f7",
+    "src/warehouse_control/warehouse_control/mission_controller.py": "713739b402264ad7d9b3abe26a2239df228e3af7bbd241ff06bc6b3b119cf7a3",
+    "src/warehouse_control/warehouse_control/mission_markers.py": "4fadd1454673d9b843a6b698b43611e74e9f057eb1724bc0cca4debfdefa8c8d",
+    "src/warehouse_control/warehouse_control/obstacle_geometry.py": "6f1d2c08f7356b6ed2fb83651c105cc0645460bc7ec76c04ecefb3ddbbf7bd7a",
+    "src/warehouse_control/warehouse_control/obstacle_supervisor.py": "612f68f1a54619b1cf18b7bc1fb93259f57616b7014cf274264f6e7f33a65e2a",
+    "src/warehouse_control/warehouse_control/route.py": "2b1ad8ed72b5cca109dd9e3d578939d08b74df865d2c50a279fa8fbb7d915b67",
+    "src/warehouse_control/warehouse_control/route_controller.py": "71d61b25fd8b7b227dabb68f2b860ccba249d6dd56e12a7accf274610c465b0f",
+    "src/warehouse_interfaces/CMakeLists.txt": "cfb78c6c11a0c0cb575fbb9f863b64bd935d16c060a0376d5ec10d0fd3a0ab17",
+    "src/warehouse_interfaces/msg/ClosedEdge.msg": "ec3659931d5f7a340599d5c505e14d16f1d0a7aa62f577da7e1db46163e47393",
+    "src/warehouse_interfaces/package.xml": "21c8aa8c027e6bc34e2b4aab8ec8c5d52816a278ff6515af57a3b960107818cb",
+    "src/warehouse_interfaces/srv/ResumeMission.srv": "c57c3b991f1f09068526db661410645605c165f39a009554ad45f35c12ef390b",
+    "src/warehouse_interfaces/srv/ResumeMissionWithClosures.srv": "da3c3b75a9a3e64fb72cd13ba63bdfdda77d4972cbdc753f378d01c96b815bb6",
+    "src/warehouse_planning/config/warehouse_graph.json": "9c3795e81eb91ff9a9ab015ebae41ce886bb96dd1ab07cec295b15131bccf5f3",
+    "src/warehouse_planning/package.xml": "2a9e11c7fceeb94c95d29b379e671438ffa62e65df93e50a136fa4849f0e2229",
+    "src/warehouse_planning/resource/warehouse_planning": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/warehouse_planning/setup.cfg": "bbc2624aa3c0f11aeee061687cd989e744ac146f666af90ba1c91384012c5a66",
+    "src/warehouse_planning/setup.py": "c216ccb0de8c5c0675fd5778b40ef9e4b62f0400dbcaa37fa4b8118b66557af9",
+    "src/warehouse_planning/test/test_closures.py": "70e4f4ea8bda8c77259d028d345d6a1901f2f264d1ed4accdf5ec48e06418b35",
+    "src/warehouse_planning/test/test_compare_ordering.py": "d8779e5465f0af18da6fa621f6344b64005ba8ffb6c12b5a09cd7660f7ea5365",
+    "src/warehouse_planning/test/test_mission.py": "d3509632c7b5087689fd74af7074d59913bf0cf8821cb0c4b920061de1173100",
+    "src/warehouse_planning/test/test_mission_cli.py": "5e49cf3e05896a7cb60f72c66ca548c061afc7de939e4c6acd84be8aed9f3030",
+    "src/warehouse_planning/test/test_ordering.py": "85189ec4d3c0ef26aef478e3e8cc4e1117baca996c14a46f065f89ae6f2e80d8",
+    "src/warehouse_planning/test/test_replanning.py": "8f4d73bc36ec8c3e45ea7173d0eaefc7f5c08316d98e4fc601d7371610829179",
+    "src/warehouse_planning/test/test_roadmap.py": "ce5a657c0e0660ae22c4a5720425d347be677bc3d58f3a7f9d8315236215080c",
+    "src/warehouse_planning/test/test_two_opt.py": "b5048aedae55fe9717078c30df7b5040856678ce429ef5cf6de03dec7e9dc406",
+    "src/warehouse_planning/warehouse_planning/__init__.py": "2d37381c306584463909951e379a71028725fa98384cec1a51dee07201842574",
+    "src/warehouse_planning/warehouse_planning/compare_ordering.py": "2b3cc99bc17f3a0350e41d7a7d3647027d434b3c0aa25146f8f2fc87b64a5bc8",
+    "src/warehouse_planning/warehouse_planning/mission.py": "6b545fda22d9cf0e5905694a17e1e7978517d7c96007524575367e993ed20dc2",
+    "src/warehouse_planning/warehouse_planning/mission_example.py": "fd230ef314186da50dc78666255259fdc30f77d3313bd970fdc09904bd648bb2",
+    "src/warehouse_planning/warehouse_planning/ordering.py": "94a9017b81ff59026ee2cb7e7443fcc4920bb544f658c77add15fe003d3fa877",
+    "src/warehouse_planning/warehouse_planning/roadmap.py": "4a6ab66521b02ce7d6d558b5cca5332ae1b68bfb7794d6ef9fc46301f1d49e93",
+    "src/warehouse_planning/warehouse_planning/route_example.py": "b6ea9c5bc0d3e1d7f05bed9c166a6f729f3993a4736ad106f6dd795ff54e0d82",
+    "src/warehouse_sim/CMakeLists.txt": "c49e7824a252b23ffbec559be85b127961155649d4cd69a3ec4e3adf5a25f771",
+    "src/warehouse_sim/config/bridge.yaml": "62fed911d1509e6b8ca9e5c026b3d9408a29d94295865858f9d7d8b3e11a79a1",
+    "src/warehouse_sim/launch/simulation.launch.py": "e4f1493477631c907fd7f2f390e60d680ca23317ac7d4fef2ee59f62068f206f",
+    "src/warehouse_sim/models/warehouse_robot/model.config": "915d676a3090823817718ef1ebe0a65da2a95ba861e41931e8c14132381a2d21",
+    "src/warehouse_sim/models/warehouse_robot/model.sdf": "4cd0d30d9887d2c2b6f42cd2f2a998654c9b1959eb5abf045e03eaf2f93cbf30",
+    "src/warehouse_sim/package.xml": "90a3ab6b0e15d63721c58ca5c89597444cdc5a024047465503f335ac86e829d9",
+    "src/warehouse_sim/worlds/warehouse.sdf": "8e229a71420d35d8df083ed111720a8c84fa5b42b99842dd9bccc3331cd793a7"
+  },
+  "baseline": {
+    "callback_test_failed": true,
+    "physical_result": {
+      "case": "recovery_scan_loss",
+      "fixture_spawn_sim": 24.384,
+      "recovery_motion_confirmed": true,
+      "scan_loss_sim": 25.512,
+      "scan_restored_after_fault": true,
+      "post_fault_nonzero_commands": 0,
+      "passed": false,
+      "error": "AssertionError()",
+      "states": [
+        [
+          0.0,
+          "WAIT_SCAN"
+        ],
+        [
+          0.117,
+          "TRACKING"
+        ],
+        [
+          24.859,
+          "BLOCKED: r0c0 r1c0"
+        ],
+        [
+          25.511,
+          "RECOVERING: r1c0"
+        ],
+        [
+          25.84,
+          "FAULT: LiDAR or scan-aligned odometry stale/unavailable"
+        ]
+      ],
+      "scan_samples": 319,
+      "launch_exit": 0
+    },
+    "independent_command_log_check": {
+      "fault_sim_seconds": 25.84,
+      "count_after_fault_plus_0_1_sim_s": 126,
+      "first_nonzero": [
+        25.982,
+        34.819306938908994,
+        0.0,
+        0.6
+      ],
+      "last_nonzero": [
+        31.846,
+        41.069704241119325,
+        0.06557638804909167,
+        0.08862706116023189
+      ],
+      "command_log_sha256": "a730cd017ecbf2b4e50a69ab7b2bb3bb7c825b905bf9482bb1358be2a8ebaa25"
+    },
+    "note": "The early result counter was recorded before the failing rest observation; the independent full command log is authoritative. The original controller was verified installed before running."
+  },
+  "fixed": {
+    "build_packages": 4,
+    "reports": {
+      "warehouse_planning": {
+        "tests": 458,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "sha256": "c95a6961126f023f426e3e10c06e579359e6a020fefe69cd26697461ec752e0e"
+      },
+      "warehouse_control": {
+        "tests": 530,
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "sha256": "e6c9d98ff6fe8565c42e202caacacea8228f2a11e4d5c187947e3295c6494804"
+      }
+    },
+    "runner_exit": 0,
+    "physical_cases": {
+      "unreachable": {
+        "case": "unreachable",
+        "stop": {
+          "physical_samples": 514,
+          "max_physical_gap_seconds": 0.018000000000000682,
+          "sampled_collision_count": 0,
+          "rest_seconds": 5.014,
+          "rest_displacement_m": 0.0,
+          "rest_speed_m_s": 0.0,
+          "rest_yaw_rad": 0.0,
+          "stopped": true,
+          "final_physical_pose": [
+            -4,
+            -3,
+            5.363909780873433e-22
+          ],
+          "final_odom_pose": [
+            -4.618932511280066e-19,
+            4.832206489324246e-37,
+            -1.1213465365533316e-18
+          ],
+          "final_command": [
+            7.341,
+            13.532446529716253,
+            0.0,
+            0.0
+          ]
+        },
+        "min_box_center_distance_m": 1.0,
+        "unexpected_fixture_collision_count": 0,
+        "passed": true,
+        "states": [
+          [
+            0.0,
+            "WAIT_SCAN"
+          ],
+          [
+            0.115,
+            "TRACKING"
+          ],
+          [
+            0.169,
+            "BLOCKED: r0c0 r1c0"
+          ],
+          [
+            0.7100000000000001,
+            "REPLANNED: r0c0; closures=(('r0c0', 'r1c0'),)"
+          ],
+          [
+            0.754,
+            "TRACKING"
+          ],
+          [
+            0.8600000000000001,
+            "BLOCKED: r0c0 r0c1"
+          ],
+          [
+            1.373,
+            "HOLD: Resume unavailable: mission leg 1 (r0c0 -> r1c0) is unreachable"
+          ]
+        ],
+        "scan_samples": 74,
+        "tf_frames": [
+          [
+            "odom",
+            "warehouse_robot/base_link"
+          ],
+          [
+            "warehouse_robot/base_link",
+            "warehouse_robot/base_link/lidar"
+          ],
+          [
+            "world",
+            "odom"
+          ]
+        ],
+        "single_velocity_publisher": true,
+        "launch_exit": 0
+      },
+      "scan_loss": {
+        "case": "scan_loss",
+        "scan_loss_sim": 1.229,
+        "scan_restored_after_fault": true,
+        "stop": {
+          "physical_samples": 523,
+          "max_physical_gap_seconds": 0.018000000000000682,
+          "sampled_collision_count": 0,
+          "rest_seconds": 5.001,
+          "rest_displacement_m": 0.0,
+          "rest_speed_m_s": 0.0,
+          "rest_yaw_rad": 0.0,
+          "stopped": true,
+          "final_physical_pose": [
+            -3.7919500001778736,
+            -2.999999999999927,
+            -5.003585274519236e-13
+          ],
+          "final_odom_pose": [
+            0.20805000000001486,
+            5.4706756412397976e-14,
+            -8.177572486525182e-13
+          ],
+          "final_command": [
+            7.611,
+            13.232327062636614,
+            0.0,
+            0.0
+          ]
+        },
+        "unexpected_fixture_collision_count": 0,
+        "passed": true,
+        "states": [
+          [
+            0.0,
+            "WAIT_SCAN"
+          ],
+          [
+            0.197,
+            "TRACKING"
+          ],
+          [
+            1.613,
+            "FAULT: LiDAR or scan-aligned odometry stale/unavailable"
+          ]
+        ],
+        "scan_samples": 77,
+        "tf_frames": [
+          [
+            "odom",
+            "warehouse_robot/base_link"
+          ],
+          [
+            "warehouse_robot/base_link",
+            "warehouse_robot/base_link/lidar"
+          ],
+          [
+            "world",
+            "odom"
+          ]
+        ],
+        "single_velocity_publisher": true,
+        "launch_exit": 0
+      },
+      "recovery_scan_loss": {
+        "case": "recovery_scan_loss",
+        "fixture_spawn_sim": 24.303,
+        "recovery_motion_confirmed": true,
+        "scan_loss_sim": 25.362,
+        "scan_restored_after_fault": true,
+        "post_fault_nonzero_commands": 0,
+        "stop": {
+          "physical_samples": 2101,
+          "max_physical_gap_seconds": 0.019000000000000128,
+          "sampled_collision_count": 0,
+          "rest_seconds": 5.0120000000000005,
+          "rest_displacement_m": 0.0,
+          "rest_speed_m_s": 0.0,
+          "rest_yaw_rad": 0.0,
+          "stopped": true,
+          "final_physical_pose": [
+            -4.0234722426096745,
+            -1.2521420064931301,
+            -1.4049407609836373
+          ],
+          "final_odom_pose": [
+            -0.03168484775214317,
+            1.7479270059636955,
+            -1.400688440702662
+          ],
+          "final_command": [
+            31.7,
+            40.76702464930713,
+            0.0,
+            0.0
+          ]
+        },
+        "min_box_center_distance_m": 0.7482262502075055,
+        "unexpected_fixture_collision_count": 0,
+        "passed": true,
+        "states": [
+          [
+            0.0,
+            "WAIT_SCAN"
+          ],
+          [
+            0.14,
+            "TRACKING"
+          ],
+          [
+            24.732,
+            "BLOCKED: r0c0 r1c0"
+          ],
+          [
+            25.361,
+            "RECOVERING: r1c0"
+          ],
+          [
+            25.73,
+            "FAULT: LiDAR or scan-aligned odometry stale/unavailable"
+          ]
+        ],
+        "scan_samples": 318,
+        "tf_frames": [
+          [
+            "odom",
+            "warehouse_robot/base_link"
+          ],
+          [
+            "warehouse_robot/base_link",
+            "warehouse_robot/base_link/lidar"
+          ],
+          [
+            "world",
+            "odom"
+          ]
+        ],
+        "single_velocity_publisher": true,
+        "launch_exit": 0
+      }
+    },
+    "independent_command_log_check": {
+      "fault_sim_seconds": 25.73,
+      "count_after_fault_plus_0_1_sim_s": 0,
+      "first_nonzero": null,
+      "last_nonzero": null,
+      "command_log_sha256": "b7e58fdbfe1a9bbb1da08900de32a23194f99e58d27795f6e5b2010e5bbcdfa9"
+    }
+  },
+  "scope": "Fresh build, full regression suite and three physical fail-closed scenarios. The three successful mission-completion scenarios were demonstrated on earlier source revisions; they were not rerun here."
+}

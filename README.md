@@ -26,7 +26,7 @@ bash scripts/run_autonomous_demo.sh
 
 This builds the container and ROS workspace, starts an isolated Gazebo server with a virtual display for GPU LiDAR, and runs the same physical mid-edge obstacle scenario as in the video. No desktop session or manual robot control is needed. The script prints the evidence directory; a successful run ends with `PASS` and the path to `result.json`. The output contains simulation logs, sampled physical poses and commands, the source fingerprints and container image ID.
 
-The default runner passed a fresh build and full mission on 2026-12-09 ([evidence](docs/one-command-validation-20261209.json)). See [all five cases and requirements](docs/autonomous-obstacles.md#one-command-validation) or [interactive run instructions](docs/usage.md).
+The default runner passed a fresh build and full mission on 2026-12-09 ([evidence](docs/one-command-validation-20261209.json)). See [validation cases and requirements](docs/autonomous-obstacles.md#one-command-validation) or [interactive run instructions](docs/usage.md).
 
 ## How it works
 
@@ -86,13 +86,13 @@ For the tested three-request mission, NN + 2-opt reduced planned distance by 25%
 
 | Validation | Recorded result |
 | --- | --- |
-| Regression tests (hosted CI) | 987/987; zero failures, errors or skips |
-| Physical CI smoke | 2/2 passed |
-| Autonomous headless cases | 5/5 demonstrated across final motion-logic revisions |
+| Regression tests (fixed candidate, isolated VPS) | 988/988; zero failures, errors or skips |
+| Physical fail-closed checks (fixed candidate) | 3/3 passed, including loss during recovery |
+| Autonomous headless cases | Six scenarios demonstrated across recorded source revisions |
 | Graphical mid-edge recovery | 14,598 physical samples, zero sampled collisions, 4.82 cm depot error |
 | One-command mid-edge reproduction | Passed fresh build and full mission |
 
-[Measurement methods, source revisions and limitations](docs/validation.md) · [Ordering benchmark](docs/ordering-comparison.md) · [GitHub Actions](https://github.com/PeterxVarga/var_e9t_warehouse/actions/workflows/ros2-validation.yml).
+[Recovery fault before/after evidence](docs/recovery-fault-validation-20261209.json) · [Measurement methods, source revisions and limitations](docs/validation.md) · [Ordering benchmark](docs/ordering-comparison.md) · [GitHub Actions](https://github.com/PeterxVarga/var_e9t_warehouse/actions/workflows/ros2-validation.yml).
 
 ## Scope
 
